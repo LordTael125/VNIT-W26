@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.12)  18 NOV 2026 14:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.24)  8 DEC 2026 19:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1645,16 +1645,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 438--438
 \T1/lmr/m/n/10 (+20) gen-er-a-tions of IT
  []
 
-[62] [63] [64]) (./day6_synthesis_metrics_cases.tex [65]
+[62] [63]) (./day6_synthesis_metrics_cases.tex [64]
 Chapter 6.
-[66
+[65
 
-] [67]
+] [66]
 Underfull \hbox (badness 5345) in paragraph at lines 126--126
 []|\T1/lmr/bx/n/10 (+20) Corrective Ac-tion
  []
 
-[68]
+[67]
 Underfull \hbox (badness 3039) in paragraph at lines 201--201
 []|\T1/lmr/bx/n/10 (+20) Urban Com-mer-cial De-liv-ery
  []
@@ -1704,10 +1704,10 @@ Underfull \hbox (badness 4543) in paragraph at lines 201--201
 []|\T1/lmr/bx/n/10 (+20) Civilian Safety & Acous-tic
  []
 
-[69] [70] [71] [72] [73] [74]
-Underfull \vbox (badness 2096) has occurred while \output is active []
+[68] [69] [70] [71] [72] [73]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [75]
+ [74]
 Underfull \hbox (badness 4316) in paragraph at lines 479--481
 []\T1/lmr/bx/n/10.95 (+20) Balancing Loop ($\OML/lmm/m/it/10.95 B[]$ \T1/lmr/bx
 /n/10.95 (+20) --- Symp-tomatic Fix): $[] []
@@ -1719,15 +1719,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 481--483
 bx/n/10.95 (+20) --- Un-in-tended Con-se-quence):
  []
 
-[76]) (./pyq_solutions.tex [77]
+[75]) (./pyq_solutions.tex [76]
 Appendix A.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [78
+ [77
 
 ]
-[79]
+[78]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [79]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [80]
@@ -1737,14 +1740,11 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [82]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [83]
 Underfull \hbox (badness 3792) in paragraph at lines 170--171
 [] \OMS/lmsy/m/n/10.95 ! [] ! [] !
  []
 
-[84]) [85] (./main.aux)
+[83]) [84] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1753,10 +1753,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 2DBD46A590C25A71A01F9C85009F12A9;52895.
  ) 
 Here is how much of TeX's memory you used:
- 38012 strings out of 469515
- 759679 string characters out of 5470806
- 1247826 words of memory out of 5000000
- 64727 multiletter control sequences out of 15000+600000
+ 38015 strings out of 469515
+ 759751 string characters out of 5470806
+ 1248860 words of memory out of 5000000
+ 64731 multiletter control sequences out of 15000+600000
  853617 words of font info for 494 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  103i,18n,111p,1001b,1037s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1783,10 +1783,10 @@ sr/share/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf-dist/fon
 ts/type1/public/lm/lmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy8
 .pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf-d
 ist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (95 pages, 951272 bytes).
+Output written on main.pdf (94 pages, 951653 bytes).
 PDF statistics:
- 1886 PDF objects out of 2073 (max. 8388607)
- 1677 compressed objects within 17 object streams
- 577 named destinations out of 1000 (max. 500000)
+ 1880 PDF objects out of 2073 (max. 8388607)
+ 1672 compressed objects within 17 object streams
+ 576 named destinations out of 1000 (max. 500000)
  126317 words of extra memory for PDF output out of 128383 (max. 10000000)
 

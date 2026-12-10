@@ -1,0 +1,19 @@
+Part F - New Operating Constraint (Pre-Coding Record)
+Release Time: 2026-12-02 17:38:00 IST (minute 85)
+
+Verbatim Requirement:
+"Classify LOGIN_FAILED as high priority and LOGIN/FILE_ACCESS as normal. Prefer high priority when both queues contain pending events. After dispatching three consecutive high-priority events, dispatch one normal event if pending. Priority concerns dispatch, not completion.
+
+With fault injection enabled, IDs divisible by 17 fail on the first attempt. Retry failed high-priority events once; retry succeeds under this transient-failure model. Do not retry normal events. Failed attempts must not update aggregates. Preserve one terminal outcome per event.
+
+Maximum two concurrent workers. Compare baseline and modified versions using the same 1,000-record dataset, two workers and fault schedule. Preserve dispatch evidence. Record total, malformed, successful, successful high-priority, permanently failed, retry attempts, duplicate terminal IDs, missing IDs, time and accounting status. Explain recovery benefits and overhead."
+
+Affected Assumptions:
+1. Baseline used a single FIFO channel with up to 4 workers; now concurrent mode is capped at max 2 workers and needs separate high/normal queues with a 3-high-then-1-normal dispatch rule.
+2. Baseline processEvent had no retries, so all IDs divisible by 17 failed permanently. Now high-priority (LOGIN_FAILED) events retry once and succeed, while normal events do not retry.
+
+Proposed Modification:
+- Cap concurrent workers at 2 (if workers > 2, clamp to 2).
+- Add a simple prioQueue (high and normal slices) with a consecHigh counter: dispatch high by default, and after 3 consecutive high dispatches, dispatch 1 normal event if pending (resetting consecHigh).
+- Record dispatch order (ID, priority) so dispatch evidence can be inspected.
+- In processEvent, if fault is enabled and ID%17 == 0: fail on attempt 0; if high priority, retry once (attempt 1 succeeds); if normal priority, fail permanently. Track RetryAttempts and SuccessfulHigh separately.

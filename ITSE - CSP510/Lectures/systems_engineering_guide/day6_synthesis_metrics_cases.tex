@@ -147,17 +147,17 @@ To evaluate candidate designs objectively, systems engineers do not rely on subj
     tpmbox/.style={rectangle, draw=seAccent, fill=seAccent!10, thick, rounded corners, minimum width=3.2cm, minimum height=0.8cm, align=center, font=\footnotesize\sffamily}
 ]
     \node[treebox, fill=sePrimary!20] (f) at (0, 3) {\textbf{System Function}\\(Operational Mission)};
-    \node[treebox] (mf) at (4, 3) {\textbf{Measurable Factors}\\(Cycle time, speed, cost)};
-    \node[tpmbox] (tpm) at (8, 3) {\textbf{TPMs}\\(Technical Performance Measures)};
-    \node[treebox, fill=seGreen!20, draw=seGreen!80!black] (crit) at (12, 3) {\textbf{Design Criteria}\\(System Effectiveness, LCC)};
+    \node[treebox] (mf) at (5.0, 3) {\textbf{Measurable Factors}\\(Cycle time, speed, cost)};
+    \node[tpmbox] (tpm) at (10.6, 3) {\textbf{TPMs}\\(Technical Performance Measures)};
+    \node[treebox, fill=seGreen!20, draw=seGreen!80!black] (crit) at (16.4, 3) {\textbf{Design Criteria}\\(System Effectiveness, LCC)};
 
     \draw[-{Stealth[scale=1.2]}, thick, color=seSecondary] (f) -- (mf);
     \draw[-{Stealth[scale=1.2]}, thick, color=seSecondary] (mf) -- (tpm);
     \draw[-{Stealth[scale=1.2]}, thick, color=seSecondary] (tpm) -- (crit);
 
     % Inputs into TPMs
-    \node[treebox, fill=seSecondary!15] (ddp) at (8, 4.5) {\textbf{DDPs}\\(Design Dependent Parameters)};
-    \node[treebox, fill=seAmber!15] (dip) at (8, 1.5) {\textbf{DIPs}\\(Design Independent Parameters)};
+    \node[treebox, fill=seSecondary!15] (ddp) at (10.6, 4.7) {\textbf{DDPs}\\(Design Dependent Parameters)};
+    \node[treebox, fill=seAmber!15] (dip) at (10.6, 1.3) {\textbf{DIPs}\\(Design Independent Parameters)};
 
     \draw[-{Stealth[scale=1.2]}, thick, color=sePrimary] (ddp) -- (tpm) node[midway, right, font=\tiny\bfseries] {Architectural choices};
     \draw[-{Stealth[scale=1.2]}, thick, color=sePrimary] (dip) -- (tpm) node[midway, right, font=\tiny\bfseries] {Environmental context};
@@ -275,15 +275,15 @@ In financial planning, acquisition cost represents only the \textit{visible tip 
 \resizebox{0.88\linewidth}{!}{%
 \begin{tikzpicture}[scale=0.95]
     % Waterline
-    \draw[very thick, dashed, color=seSecondary] (-5, 2) -- (5, 2) node[right, font=\small\bfseries\color{seSecondary}] {WATERLINE (Purchase Price)};
+    \draw[very thick, dashed, color=seSecondary] (-7.2, 2) -- (7.2, 2) node[right, font=\small\bfseries\color{seSecondary}] {WATERLINE (Purchase Price)};
     
     % Tip (Visible)
-    \fill[seLightGray, draw=sePrimary, thick] (-2.5, 2) -- (0, 3.8) -- (2.5, 2) -- cycle;
-    \node[font=\footnotesize\bfseries\sffamily, align=center] at (0, 2.6) {ACQUISITION COST\\(Research, Hardware,\\Software License) $\approx 20\%$};
+    \fill[seLightGray, draw=sePrimary, thick] (-4.2, 2) -- (0, 4.8) -- (4.2, 2) -- cycle;
+    \node[font=\footnotesize\bfseries\sffamily, align=center] at (0, 2.95) {ACQUISITION COST\\(Research, Hardware,\\Software License) $\approx 20\%$};
 
     % Submerged (Hidden)
-    \fill[seSecondary!20, draw=seSecondary, thick] (-2.5, 2) -- (-4.5, -1.8) -- (4.5, -1.8) -- (2.5, 2) -- cycle;
-    \node[font=\footnotesize\bfseries\sffamily, align=center] at (0, 0.2) {
+    \fill[seSecondary!20, draw=seSecondary, thick] (-4.2, 2) -- (-6.8, -2.0) -- (6.8, -2.0) -- (4.2, 2) -- cycle;
+    \node[font=\footnotesize\bfseries\sffamily, align=center] at (0, 0.1) {
         HIDDEN LIFE-CYCLE COSTS ($\approx 80\%$!)\\
         $\cdot$ Scheduled preventive maintenance $\cdot$ Spare-parts supply chain\\
         $\cdot$ Software patching \& security audits $\cdot$ Operator training\\

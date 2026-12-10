@@ -1,0 +1,18 @@
+Part G - Engineering Judgment
+
+1. Did more workers always reduce time?
+No. In fault-free runs, sequential execution (0.000084s on small.log, 0.000856s on large.log) was faster than 2 or 4 workers (0.002078s and 0.002325s on large.log) because each event only updates an in-memory map, so channel/queue and mutex overhead outweighs the per-event work. Under -slow=true (5ms sleep on 10% of events), 4 workers reduced runtime to 0.111775s compared to ~0.49s sequential.
+
+2. How does complexity relate to measured performance?
+Using Go maps (O(1) average lookup) instead of slice linear search (O(u)) kept processing linear O(n): scaling from 1,000 to 10,000 records increased sequential time by ~10x (0.000084s -> 0.000856s) and concurrent time by ~10x (0.000235s -> 0.002325s).
+
+3. How did the new constraint affect reliability, performance and complexity?
+- Reliability & Recovery Benefits: Retrying failed high-priority (LOGIN_FAILED) events once recovered all 22 transient high-priority failures, raising Successful from 923 to 945 (SuccessfulHighPriority = 380/380) and reducing permanent failures from 57 to 35, with 0 duplicate terminal IDs and PASS accounting.
+- Performance & Overhead: With 2 workers and 3-high:1-normal dispatch, execution time remained ~0.000317s (comparable to baseline 0.000361s). Under slow/fault workloads, retrying high-priority events adds extra processing time per retried event and queue management adds mutex+cond synchronization overhead.
+- Complexity: Replaced a single channel with a two-queue priority scheduler (high/normal slices + consecHigh counter + dispatch log) and a retry branch in processEvent.
+
+4. Does a race-detector pass prove absence of deadlocks or logical errors?
+No. go test -race only detects unsynchronized memory accesses along code paths that actually executed. It cannot detect deadlocks (e.g. missing cond.Broadcast or channel deadlock) or logical errors (e.g. wrong 3:1 dispatch ratio or wrong retry condition under a mutex).
+
+5. What additional reliability mechanism would you recommend for deployment?
+Add per-event context timeouts (to abort stuck tasks without blocking workers) and a bounded intake queue with explicit rejection/backpressure so memory does not grow unboundedly under sustained traffic bursts.

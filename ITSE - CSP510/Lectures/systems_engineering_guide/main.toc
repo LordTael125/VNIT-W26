@@ -124,43 +124,43 @@
 \contentsline {subsection}{\numberline {5.7.1}Verification vs. Validation: The Inviolable Distinction}{60}{subsection.5.7.1}%
 \contentsline {section}{\numberline {5.8}Top-Down Decomposition, Bottom-Up Synthesis \& Baselines}{62}{section.5.8}%
 \contentsline {subsection}{\numberline {5.8.1}The Four Formal Configuration Baselines}{62}{subsection.5.8.1}%
-\contentsline {section}{\numberline {5.9}Multi-Speed Life Cycles in Artificial Intelligence Systems}{62}{section.5.9}%
-\contentsline {section}{\numberline {5.10}Day 5 Review, Step-by-Step Mapping Exercises \& Exam Drills}{62}{section.5.10}%
-\contentsline {subsection}{\numberline {5.10.1}Practice Problems \& Analytical Exercises}{62}{subsection.5.10.1}%
-\contentsline {chapter}{\numberline {6}System Metrics, Synthesis Morphology, Dynamics \& Industrial Cases}{66}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Life-Cycle Dynamics: The Paradox of Systems Engineering}{66}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}The Four Interacting Life-Cycle Curves}{66}{subsection.6.1.1}%
-\contentsline {section}{\numberline {6.2}Managing Design Influence \& The $100\times $ Rule}{67}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}The Rule of Tens (The $100\times $ Defect Cost Escalation)}{68}{subsection.6.2.1}%
-\contentsline {section}{\numberline {6.3}System Metrics \& The Design-Objectives Tree (Fig.~8)}{68}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}The DDP, DIP, and TPM Triad}{69}{subsection.6.3.1}%
-\contentsline {section}{\numberline {6.4}Real-Life Trade Study: Urban Delivery vs. Battlefield Reconnaissance Drone}{69}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Morphology for Synthesis, Analysis, and Evaluation (Fig.~10)}{69}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Quantitative Systems Engineering: RAMS Mathematics \& LCC}{70}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Reliability Mathematics: $R(t)$}{70}{subsection.6.6.1}%
-\contentsline {subsubsection}{System Topological Configurations}{70}{subsubsection*.5}%
-\contentsline {subsection}{\numberline {6.6.2}Maintainability \& Availability Mathematics}{71}{subsection.6.6.2}%
-\contentsline {subsection}{\numberline {6.6.3}Life Cycle Costing (LCC) \& The Cost Iceberg}{71}{subsection.6.6.3}%
-\contentsline {section}{\numberline {6.7}Definitive Industrial Case Studies}{71}{section.6.7}%
-\contentsline {subsection}{\numberline {6.7.1}Case 1: Airbus A380 --- The Catastrophic Cost of Neglected Integration}{72}{subsection.6.7.1}%
-\contentsline {subsection}{\numberline {6.7.2}Case 2: The Aadhaar Project (India) --- Mega-Scale SoS Realization}{72}{subsection.6.7.2}%
-\contentsline {subsection}{\numberline {6.7.3}Case 3: SpaceX Falcon 9 --- Rapid Iteration \& Life-Cycle Reusability}{73}{subsection.6.7.3}%
-\contentsline {section}{\numberline {6.8}The Master CSL510 Formula \& Concept Cheat Sheet}{73}{section.6.8}%
-\contentsline {section}{\numberline {6.9}Comprehensive Final Exam Mock Test with Full Solutions}{73}{section.6.9}%
-\contentsline {subsection}{\numberline {6.9.1}Part A: Conceptual \& Theoretical Foundations}{75}{subsection.6.9.1}%
-\contentsline {paragraph}{Question 1:}{75}{paragraph*.6}%
-\contentsline {paragraph}{Question 2:}{75}{paragraph*.7}%
-\contentsline {paragraph}{Question 3:}{76}{paragraph*.8}%
-\contentsline {subsection}{\numberline {6.9.2}Part B: Dynamic Modeling, Metrics \& Architecture}{76}{subsection.6.9.2}%
-\contentsline {paragraph}{Question 4:}{76}{paragraph*.9}%
-\contentsline {paragraph}{Question 5:}{76}{paragraph*.10}%
-\contentsline {chapter}{\numberline {A}Past Examination Paper Decoder \& Complete Model Solutions}{78}{appendix.A}%
-\contentsline {section}{\numberline {A.1}VNIT Mid-Sem W24 Examination (Complete Model Solutions)}{78}{section.A.1}%
-\contentsline {paragraph}{Question 1(a) \& 1(b) [4 Marks]:}{78}{paragraph*.11}%
-\contentsline {paragraph}{Question 2 [6 Marks]:}{79}{paragraph*.12}%
-\contentsline {paragraph}{Question 3 [4.5 Marks]:}{81}{paragraph*.13}%
-\contentsline {paragraph}{Question 4 [4.5 Marks]:}{82}{paragraph*.14}%
-\contentsline {paragraph}{Question 5 [3 Marks]:}{84}{paragraph*.15}%
-\contentsline {section}{\numberline {A.2}VNIT W23 Examination High-Yield Question Solutions}{84}{section.A.2}%
-\contentsline {paragraph}{Checkland's Root Definition ($X, Y, Z$ / $P, Q, R$ Formula) [From W23 Midsem Q4 \& Endsem Q4]:}{84}{paragraph*.16}%
-\contentsline {paragraph}{Amy Edmondson's Spectrum of Failure (W23 Midsem Q5):}{85}{paragraph*.17}%
+\contentsline {section}{\numberline {5.9}Multi-Speed Life Cycles in Artificial Intelligence Systems}{63}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Day 5 Review, Step-by-Step Mapping Exercises \& Exam Drills}{63}{section.5.10}%
+\contentsline {subsection}{\numberline {5.10.1}Practice Problems \& Analytical Exercises}{64}{subsection.5.10.1}%
+\contentsline {chapter}{\numberline {6}System Metrics, Synthesis Morphology, Dynamics \& Industrial Cases}{65}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Life-Cycle Dynamics: The Paradox of Systems Engineering}{65}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}The Four Interacting Life-Cycle Curves}{65}{subsection.6.1.1}%
+\contentsline {section}{\numberline {6.2}Managing Design Influence \& The $100\times $ Rule}{66}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}The Rule of Tens (The $100\times $ Defect Cost Escalation)}{67}{subsection.6.2.1}%
+\contentsline {section}{\numberline {6.3}System Metrics \& The Design-Objectives Tree (Fig.~8)}{67}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}The DDP, DIP, and TPM Triad}{67}{subsection.6.3.1}%
+\contentsline {section}{\numberline {6.4}Real-Life Trade Study: Urban Delivery vs. Battlefield Reconnaissance Drone}{68}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Morphology for Synthesis, Analysis, and Evaluation (Fig.~10)}{68}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Quantitative Systems Engineering: RAMS Mathematics \& LCC}{69}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Reliability Mathematics: $R(t)$}{69}{subsection.6.6.1}%
+\contentsline {subsubsection}{System Topological Configurations}{69}{subsubsection*.5}%
+\contentsline {subsection}{\numberline {6.6.2}Maintainability \& Availability Mathematics}{70}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}Life Cycle Costing (LCC) \& The Cost Iceberg}{70}{subsection.6.6.3}%
+\contentsline {section}{\numberline {6.7}Definitive Industrial Case Studies}{70}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}Case 1: Airbus A380 --- The Catastrophic Cost of Neglected Integration}{70}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}Case 2: The Aadhaar Project (India) --- Mega-Scale SoS Realization}{71}{subsection.6.7.2}%
+\contentsline {subsection}{\numberline {6.7.3}Case 3: SpaceX Falcon 9 --- Rapid Iteration \& Life-Cycle Reusability}{72}{subsection.6.7.3}%
+\contentsline {section}{\numberline {6.8}The Master CSL510 Formula \& Concept Cheat Sheet}{72}{section.6.8}%
+\contentsline {section}{\numberline {6.9}Comprehensive Final Exam Mock Test with Full Solutions}{72}{section.6.9}%
+\contentsline {subsection}{\numberline {6.9.1}Part A: Conceptual \& Theoretical Foundations}{72}{subsection.6.9.1}%
+\contentsline {paragraph}{Question 1:}{72}{paragraph*.6}%
+\contentsline {paragraph}{Question 2:}{74}{paragraph*.7}%
+\contentsline {paragraph}{Question 3:}{74}{paragraph*.8}%
+\contentsline {subsection}{\numberline {6.9.2}Part B: Dynamic Modeling, Metrics \& Architecture}{75}{subsection.6.9.2}%
+\contentsline {paragraph}{Question 4:}{75}{paragraph*.9}%
+\contentsline {paragraph}{Question 5:}{75}{paragraph*.10}%
+\contentsline {chapter}{\numberline {A}Past Examination Paper Decoder \& Complete Model Solutions}{77}{appendix.A}%
+\contentsline {section}{\numberline {A.1}VNIT Mid-Sem W24 Examination (Complete Model Solutions)}{77}{section.A.1}%
+\contentsline {paragraph}{Question 1(a) \& 1(b) [4 Marks]:}{77}{paragraph*.11}%
+\contentsline {paragraph}{Question 2 [6 Marks]:}{78}{paragraph*.12}%
+\contentsline {paragraph}{Question 3 [4.5 Marks]:}{80}{paragraph*.13}%
+\contentsline {paragraph}{Question 4 [4.5 Marks]:}{81}{paragraph*.14}%
+\contentsline {paragraph}{Question 5 [3 Marks]:}{83}{paragraph*.15}%
+\contentsline {section}{\numberline {A.2}VNIT W23 Examination High-Yield Question Solutions}{83}{section.A.2}%
+\contentsline {paragraph}{Checkland's Root Definition ($X, Y, Z$ / $P, Q, R$ Formula) [From W23 Midsem Q4 \& Endsem Q4]:}{83}{paragraph*.16}%
+\contentsline {paragraph}{Amy Edmondson's Spectrum of Failure (W23 Midsem Q5):}{84}{paragraph*.17}%

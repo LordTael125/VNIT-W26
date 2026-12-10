@@ -1,0 +1,7 @@
+Total: 10000
+Valid: 9800
+Malformed: 200
+LOGIN_FAILED: 3800
+FILE_ACCESS: 2667
+Distinct Valid IPs: 10
+Duplicate Valid Occurrences: 9763

@@ -1,0 +1,6 @@
+=== RUN   TestConcurrentFailedLoginAggregation
+--- PASS: TestConcurrentFailedLoginAggregation (0.00s)
+=== RUN   TestAccountingAndUniqueOutcomesUnderFaults
+--- PASS: TestAccountingAndUniqueOutcomesUnderFaults (0.00s)
+PASS
+ok  	labexam	0.002s

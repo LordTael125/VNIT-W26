@@ -75,14 +75,36 @@
                     <div>
                         <label class="form-label">Or Select Bundled Reference Image:</label>
                         <div class="form-group">
-                            <select name="selected_sample" class="form-control" style="padding: 0.75rem;">
-                                <option value="">-- Choose from Bundled Reference Library --</option>
-                                {% for s in samples %}
-                                    <option value="{{ s.filename }}" {% if state.raw_filename == s.filename %}selected{% endif %}>
-                                        {{ s.name }} {% if s.is_query %}(Query Instance){% else %}(Reference){% endif %}
-                                    </option>
-                                {% endfor %}
-                            </select>
+                            <div class="visual-select" id="sample_visual_select" data-placeholder="-- Choose from Bundled Reference Library --">
+                                <input type="hidden" name="selected_sample" id="selected_sample_input" value="{{ state.raw_filename if state.raw_filename and not state.raw_filename.startswith('user_') else '' }}">
+                                <button type="button" class="visual-select-trigger" aria-expanded="false">
+                                    <span class="visual-select-current">
+                                        {% set matched_sample = samples | selectattr('filename', 'equalto', state.raw_filename) | first %}
+                                        {% if matched_sample %}
+                                            <img src="{{ url_for('serve_dataset_image', filename=matched_sample.filename) }}" class="sample-icon" alt="{{ matched_sample.name }}">
+                                            <span class="sample-label-text">{{ matched_sample.name }}</span>
+                                            <span class="badge {% if matched_sample.is_query %}badge-warn{% else %}badge-info{% endif %} sample-tag">{{ 'Query' if matched_sample.is_query else 'Reference' }}</span>
+                                        {% else %}
+                                            <span class="sample-placeholder">-- Choose from Bundled Reference Library --</span>
+                                        {% endif %}
+                                    </span>
+                                    <span class="visual-select-arrow">▾</span>
+                                </button>
+                                <div class="visual-select-menu">
+                                    {% for s in samples %}
+                                    <div class="visual-select-option {% if state.raw_filename == s.filename %}selected{% endif %}"
+                                         data-value="{{ s.filename }}"
+                                         data-name="{{ s.name }}"
+                                         data-img="{{ url_for('serve_dataset_image', filename=s.filename) }}"
+                                         data-tag="{{ 'Query' if s.is_query else 'Reference' }}"
+                                         data-tag-class="{{ 'badge-warn' if s.is_query else 'badge-info' }}">
+                                        <img src="{{ url_for('serve_dataset_image', filename=s.filename) }}" class="sample-icon" alt="{{ s.name }}" loading="lazy">
+                                        <span class="sample-label-text">{{ s.name }}</span>
+                                        <span class="badge {% if s.is_query %}badge-warn{% else %}badge-info{% endif %} sample-tag">{{ 'Query' if s.is_query else 'Reference' }}</span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
                         </div>
 
                         <div style="margin-top: 1.5rem;">
@@ -548,16 +570,39 @@
 
                     <div>
                         <label class="form-label">Or Select Pre-Bundled Test Query:</label>
-                        <select name="selected_query" class="form-control" style="padding: 0.75rem;">
-                            <option value="">-- Choose Test Query Instance --</option>
-                            {% for s in samples %}
-                                {% if s.is_query %}
-                                <option value="{{ s.filename }}" {% if state.query_results.filename == s.filename %}selected{% endif %}>
-                                    {{ s.name }} (Query)
-                                </option>
-                                {% endif %}
-                            {% endfor %}
-                        </select>
+                        {% set current_query = state.query_results.get('filename', '') if state.query_results else '' %}
+                        <div class="visual-select" id="query_visual_select" data-placeholder="-- Choose Test Query Instance --">
+                            <input type="hidden" name="selected_query" id="selected_query_input" value="{{ current_query if current_query and not current_query.startswith('query_') else '' }}">
+                            <button type="button" class="visual-select-trigger" aria-expanded="false">
+                                <span class="visual-select-current">
+                                    {% set matched_query = samples | selectattr('filename', 'equalto', current_query) | first %}
+                                    {% if matched_query %}
+                                        <img src="{{ url_for('serve_dataset_image', filename=matched_query.filename) }}" class="sample-icon" alt="{{ matched_query.name }}">
+                                        <span class="sample-label-text">{{ matched_query.name }}</span>
+                                        <span class="badge badge-warn sample-tag">Query</span>
+                                    {% else %}
+                                        <span class="sample-placeholder">-- Choose Test Query Instance --</span>
+                                    {% endif %}
+                                </span>
+                                <span class="visual-select-arrow">▾</span>
+                            </button>
+                            <div class="visual-select-menu">
+                                {% for s in samples %}
+                                    {% if s.is_query %}
+                                    <div class="visual-select-option {% if current_query == s.filename %}selected{% endif %}"
+                                         data-value="{{ s.filename }}"
+                                         data-name="{{ s.name }}"
+                                         data-img="{{ url_for('serve_dataset_image', filename=s.filename) }}"
+                                         data-tag="Query"
+                                         data-tag-class="badge-warn">
+                                        <img src="{{ url_for('serve_dataset_image', filename=s.filename) }}" class="sample-icon" alt="{{ s.name }}" loading="lazy">
+                                        <span class="sample-label-text">{{ s.name }}</span>
+                                        <span class="badge badge-warn sample-tag">Query</span>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
 
                         <div style="margin-top: 1.5rem;">
                             <button type="submit" class="btn btn-success" style="width: 100%; padding: 0.85rem;">

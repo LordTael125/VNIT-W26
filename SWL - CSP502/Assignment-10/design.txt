@@ -1,0 +1,22 @@
+Part A - Independent Reasoning and Design
+Date: 2026-12-02
+
+1. Slice-based Linear Search vs Map-based Counting (n events, u distinct IPs):
+- Slice linear search:
+  Time: O(n * u) expected, O(n^2) worst case if u is close to n.
+  Memory: O(u) contiguous slice entries.
+- Map-based counting (map[string]int):
+  Time: O(n) expected (O(1) amortized lookup/update per event); O(n * u) only under severe hash collisions.
+  Memory: O(u) plus hash bucket overhead.
+Map counting is much faster for large logs as u grows.
+
+2. Predictions:
+- Workers 1 -> 4: Execution time should decrease when processing has real CPU/sleep work, though speedup will be below 4x due to channel and mutex overhead.
+- Records 1,000 -> 10,000: Total time should scale roughly linearly (~10x) for both sequential and concurrent runs.
+- Slow workers: Events with 5ms delay (10% of valid events) will dominate runtime and cause head-of-line delay in workers.
+- Simultaneous map updates: Unsynchronized concurrent writes to Go maps will trigger a fatal concurrent map write panic / data race; a mutex or single collector goroutine is required.
+
+3. Invariants:
+- Event Accounting: Total lines = Malformed + Successful + Permanently Failed.
+- Unique Terminal Outcome: Every valid event ID gets exactly one terminal outcome (no missing IDs, no duplicate terminal IDs).
+- Clean Termination: Dispatcher closes channel after sending all valid events, all workers finish, and collector completes before printing final results.

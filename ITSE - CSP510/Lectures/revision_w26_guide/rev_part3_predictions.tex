@@ -1,0 +1,429 @@
+% ==============================================================================
+% rev_part3_predictions.tex - Part III: Predicted End-Sem Paper (W26 Mirror)
+% ==============================================================================
+\chapter[Ch.~3: Predicted Questions \& Answers]{Predicted End-Sem Questions (W26 Mirror) \& Model Answers}
+\label{chap:predicted_questions}
+
+\begin{examtipbox}{Why These Predictions Are High-Probability}
+The W26 End-Sem tests five core Systems Engineering competencies: \textbf{Q1} (Interface/Feedback/SPOF diagnosis), \textbf{Q2} (Causal Loop + Emergence + Leverage Point on a digital platform), \textbf{Q3} (20-mark 10-year Cyber-Physical Life-Cycle \& LCC trade-off), \textbf{Q4} (Queue/Fragmentation bottleneck + AI automation unintended consequences), and \textbf{Q5} (Socio-technical co-governance design). Below is a complete 45-mark mirror exam on fresh domains.
+\end{examtipbox}
+
+% ==============================================================================
+\section{Predicted Q1 (8 Marks): Statement Analysis Across Modern Domains}
+% ==============================================================================
+\begin{predictbox}{Predicted Q1 --- Analyse any four statements (2 Marks each)}
+\begin{enumerate}[label=\textbf{(\alph*)}, itemsep=2pt]
+    \item An electric-vehicle (EV) fast-charging station passes all electrical safety tests per charger, yet simultaneous charging of 10 EVs trips the neighbourhood substation transformer during evening peak hours.
+    \item An AI medical-triage chatbot achieves 96\% accuracy on curated benchmark datasets, yet misclassifies urgent rural patients who describe symptoms in regional idioms and code-mixed speech.
+    \item A cloud e-commerce platform adds aggressive retry logic and circuit breakers to every microservice, yet a brief 2-second payment-gateway slowdown triggers a cascading retry storm that crashes the entire site.
+    \item An autonomous warehouse robot fleet avoids collisions individually via LiDAR, yet two robots repeatedly deadlock in narrow aisles because their path-planners use unsynchronized priority rules.
+    \item A smart-grid utility installs millions of smart meters to cut peak load, yet peak demand remains unchanged because billing tariffs remain flat and consumers receive usage data only at month-end.
+\end{enumerate}
+\end{predictbox}
+
+\begin{answerbox}{Model Answers to Predicted Q1 (a)--(e)}
+\textbf{(a) EV Charging Station Tripping Substation:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Emergent Aggregate Load \& Missing System-Level Resource Boundary (Ackoff's Interdependence).} Chargers are locally compliant, but uncoordinated simultaneous draw exceeds the shared upstream transformer capacity.
+    \item \textit{System-Level Strategy:} Implement a \textbf{Site-Level Dynamic Load-Balancing EMS} (Energy Management System) enforcing a hard aggregate power cap across all chargers via OCPP smart-charging profiles, supplemented by local battery buffering.
+\end{itemize}
+
+\textbf{(b) AI Medical-Triage Chatbot Misclassifying Rural Patients:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Verification Without Operational Validation (Concept/Data Drift \& DIP Mismatch).} Lab benchmarks verify model weights in-distribution, but fail to validate against real-world linguistic and demographic DIPs.
+    \item \textit{System-Level Strategy:} Deploy \textbf{Human-in-the-Loop Confidence Gating + Continuous Local Validation}: route low-confidence or code-mixed inputs directly to bilingual triage nurses, and log clinician corrections to retrain on regional corpora.
+\end{itemize}
+
+\textbf{(c) Microservice Retry Storm Crashing E-Commerce Site:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Tight Coupling, Reinforcing Feedback ($R$) \& Perrow's Normal Accident.} Local retries amplify traffic $k\times$ across call chains, turning a minor transient latency spike into a self-inflicted DDoS.
+    \item \textit{System-Level Strategy:} Enforce \textbf{End-to-End Retry Budgets, Exponential Backoff with Jitter, and Graceful Load Shedding} at the API gateway rather than uncoordinated per-service retries.
+\end{itemize}
+
+\textbf{(d) Autonomous Warehouse Robots Deadlocking in Narrow Aisles:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Multi-Agent Coordination Failure \& Missing Shared State/Process Guards.} Individual obstacle avoidance is locally valid, but lacks a shared spatial reservation protocol.
+    \item \textit{System-Level Strategy:} Introduce a \textbf{Centralized/Distributed Zone-Locking Fleet Orchestrator} with deterministic tie-breaking priority tokens and deadlock-detection timeouts.
+\end{itemize}
+
+\textbf{(e) Smart Meters Failing to Reduce Peak Grid Demand:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Broken Information Feedback Loop (Meadows Level 6) \& Misaligned Incentives (Level 5).} Telemetry exists technically, but delayed month-end reporting and flat tariffs provide zero actionable signal to consumers.
+    \item \textit{System-Level Strategy:} Close the socio-technical feedback loop via \textbf{Real-Time In-Home Usage Alerts + Time-of-Use (ToU) Dynamic Pricing} so consumers see and benefit from shifting peak loads.
+\end{itemize}
+\end{answerbox}
+
+% ==============================================================================
+\section{Predicted Q2 (7 Marks): AI Helpdesk \& SLA Gaming}
+% ==============================================================================
+\begin{predictbox}{Predicted Q2 --- AI-Assisted IT Incident \& Helpdesk Platform [3 + 2 + 2 = 7 Marks]}
+An enterprise deploys an AI-assisted IT helpdesk portal to resolve employee software tickets. To meet a 4-hour ``Mean Time to Close'' SLA, the AI auto-closes tickets if employees do not reply within 2 hours or if a generic FAQ link is sent. Employees frustrated by premature closures open duplicate ``urgent'' tickets or bypass the portal via direct Slack messages to senior engineers. Management sees SLA closure metrics improve to 94\%, yet engineering productivity drops and recurring root bugs remain unfixed. Every software module meets its local API specification.
+\begin{enumerate}[label=\textbf{(\alph*)}, itemsep=1pt]
+    \item Formulate the purpose and a defensible boundary. Identify two stakeholder perspectives with conflicting interpretations of success.
+    \item Construct a causal explanation with at least one feedback loop, identify one emergent outcome, explain why adding more AI chatbot instances is incomplete, and propose one leverage point.
+    \item Operationalize the leverage point with two actions, two indicators, and one feedback adaptation rule.
+\end{enumerate}
+\end{predictbox}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.4cm and 2.0cm,
+    var/.style={rectangle, draw=sePrimary, fill=seLightGray, rounded corners, thick, align=center, font=\footnotesize\sffamily, inner sep=4pt},
+    poslink/.style={-{Stealth[scale=1.1]}, thick, color=seSecondary},
+    neglink/.style={-{Stealth[scale=1.1]}, thick, color=seAccent, dashed}
+]
+    \node[var] (gap) {Unresolved Root\\Software Bugs};
+    \node[var, right=of gap] (close) {Premature AI\\Auto-Closures};
+    \node[var, right=of close] (dup) {Duplicate Tickets \&\\Slack Bypasses};
+    \node[var, below=1.2cm of dup] (int) {Senior Engineer\\Interruptions};
+    \node[var, left=of int] (fix) {Root-Cause\\Engineering Time};
+
+    \draw[poslink] (gap) -- (close) node[midway, above, font=\scriptsize\bfseries] {$(+)$};
+    \draw[poslink] (close) -- (dup) node[midway, above, font=\scriptsize\bfseries] {$(+)$};
+    \draw[poslink] (dup) -- (int) node[midway, right, font=\scriptsize\bfseries] {$(+)$};
+    \draw[neglink] (int) -- (fix) node[midway, above, font=\scriptsize\bfseries] {$(-)$};
+    \draw[neglink] (fix) -- (gap) node[midway, below left, font=\scriptsize\bfseries] {$(-) \; //$};
+    \node[below=0.35cm of close, fill=white, inner sep=2pt, font=\footnotesize\bfseries\color{seAccent}] {$R_1$: Shifting the Burden / Eroding Quality};
+\end{tikzpicture}%
+}
+\caption{Predicted Q2 Causal Loop: Premature SLA Closure triggering Engineer Interruptions ($R_1$).}
+\label{fig:pred_q2_cld}
+\end{figure}
+
+\begin{answerbox}{Model Answer to Predicted Q2}
+\textbf{(a) Purpose, Boundary \& Stakeholders [3 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Purpose:} Restore employee productivity rapidly while capturing recurring defect patterns to eliminate root software causes.
+    \item \textit{Boundary:} Inside: ticket portal, AI triage/closure rules, SLA timers, FAQ KB, Slack escalation channels, and engineering bug-fix allocation. Outside: third-party SaaS vendors, corporate HR policies, ISP networks.
+    \item \textit{Stakeholders:} \textbf{IT Operations Management} sees 94\% 4-hr SLA closure as \textit{success}; \textbf{Product Engineers \& Employees} see rising duplicate work, constant Slack interruptions, and unfixed bugs as \textit{system failure}.
+\end{itemize}
+\textbf{(b) Causal Loop, Emergence \& Leverage [2 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Reinforcing Loop $R_1$ (Figure~\ref{fig:pred_q2_cld}):} Unresolved Bugs $\xrightarrow{(+)}$ AI Auto-Closures $\xrightarrow{(+)}$ Duplicate Tickets \& Slack Bypasses $\xrightarrow{(+)}$ Engineer Interruptions $\xrightarrow{(-)}$ Root-Cause Fix Time $\xrightarrow{(-)}$ Unresolved Bugs (net even number of $(-)$ links $\implies R_1$!).
+    \item \textit{Emergent Outcome:} \textbf{Shadow Support Channels + Eroding Code Quality} (Goodhart's Law: optimizing ``time-to-close'' destroys actual resolution).
+    \item \textit{Why More AI Instances Fail:} Scaling chatbot throughput accelerates premature closures without fixing the defective SLA metric or root-cause feedback.
+    \item \textit{Leverage Point (Meadows Level 3/5 --- Goals \& Rules):} Replace ``Time-to-First-Closure'' with \textbf{``Verified First-Contact Resolution without Reopen (14-Day Window)''} and mandate root-cause clustering.
+\end{itemize}
+\textbf{(c) Operational Arrangement [2 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Two Actions:} (1) Require explicit user confirmation (or 48-hr active-use verification) before ticket closure; (2) Auto-cluster reopened/duplicate tickets into weekly engineering root-cause sprints.
+    \item \textit{Two Indicators:} (1) \textbf{14-Day Ticket Reopen Rate (\%)} and (2) \textbf{Unplanned Slack Escalations per Week}.
+    \item \textit{Feedback Rule:} If Reopen Rate exceeds 10\% for any category, automatically disable AI auto-close for that category and allocate 20\% sprint capacity to fix the underlying defect.
+\end{itemize}
+\end{answerbox}
+
+% ==============================================================================
+\section{Predicted Q3 (20 Marks): Smart Campus Solar Microgrid \& EV Charging}
+% ==============================================================================
+\begin{predictbox}{Predicted Q3 --- 10-Year Solar + Battery Microgrid \& EV System [20 Marks]}
+A university plans an AI-enabled Solar + Battery Microgrid and EV Charging system across campus hostels and parking lots for a 10-year operational life. It must cut peak grid tariffs, maintain power to critical labs during grid blackouts, and manage battery/inverter end-of-life recycling.
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{Alternative A (Turnkey Proprietary Cloud):} Rs.~40 lakh initial, Rs.~8 lakh/yr support; proprietary BMS/cloud EMS; modifications only by vendor; minimal in-house staff; major cloud/inverter swap expected at Year 5 ($\approx \text{Rs.~30 lakh}$).
+    \item \textbf{Alternative B (Open Modular Edge-EMS):} Rs.~58 lakh initial, Rs.~4.5 lakh/yr support; open Modbus/OCPP/IEEE 2030.5 interfaces; local edge islanding controller; AI forecasting swappable independently; requires retaining 2 trained campus electrical/software engineers.
+\end{itemize}
+Answer (a)--(f) mirroring the W26 Q3 life-cycle engineering structure.
+\end{predictbox}
+
+\begin{answerbox}{Model Answer to Predicted Q3 (a)--(f)}
+\textbf{(a) Technical \& Information Elements + Uncertainties [3 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Physical/Power Elements:} Solar PV arrays, bidirectional inverters, LiFePO$_4$ battery banks + BMS (energy storage), smart EV chargers, automatic transfer switches (critical lab islanding).
+    \item \textit{Information/AI Elements:} Edge EMS controller (real-time islanding/load shedding), time-series telemetry DB, AI solar/load forecaster, operator dashboard.
+    \item \textit{Uncertainties \& Design Impact:} EV fleet growth, battery capacity fade, tariff policy changes, and grid blackouts $\implies$ mandate modular battery racks, open OCPP/Modbus ICDs, and local edge islanding.
+\end{itemize}
+
+\textbf{(b) Why Buying Equipment $\neq$ System Realization [3 Marks]:}
+Buying panels and chargers ignores the \textbf{Four Concurrent Life Cycles}: civil/electrical switchgear retrofits (Installation), technician safety training \& spare inverter modules (Support), battery thermal/SoH monitoring (Operation), and hazardous Li-ion battery recycling (Disposal). Without blackout islanding \textit{validation}, labs still lose power.
+
+\textbf{(c) Five Life-Cycle Stages \& Interactions [3 Marks]:}
+\begin{enumerate}[itemsep=1pt]
+    \item \textit{Concept:} Mandate 4-hr lab blackout autonomy \& open OCPP/Modbus $\implies$ eliminates proprietary lock-in at procurement.
+    \item \textit{Design:} Decouple fast edge islanding ($<20\text{ ms}$) from cloud AI forecasting $\implies$ protects labs even when internet fails.
+    \item \textit{Deployment:} Conduct live islanding \& load-step acceptance tests before connecting critical labs.
+    \item \textit{Operation \& Support:} Track battery State-of-Health (SoH) \& quarterly thermal inspections $\implies$ prevents thermal runaway and extends cell life.
+    \item \textit{Renewal \& Retirement:} Swap degraded battery modules at Year 6--7 via certified second-life/recycling partners without replacing inverters or EMS.
+\end{enumerate}
+
+\textbf{(d) DDP / DIP / TPM \& 10-Year LCC Trade-Off [4 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{DIPs:} Solar irradiance/monsoon, grid outage frequency, utility ToU tariffs, battery degradation physics.
+    \item \textit{DDPs:} Proprietary cloud vs.\ open edge-EMS; islanding switch speed; in-house vs.\ vendor maintenance.
+    \item \textit{TPMs:} Lab blackout switchover time ($<20\text{ ms}$), Operational Availability ($A_o$), peak tariff reduction (\%), 10-yr LCC.
+    \item \textit{10-Year LCC Calculation:}
+    \begin{align*}
+        \LCC_A &= 40 + (8 \times 10) + 30 \text{ (Yr-5 swap)} = \mathbf{\text{Rs.~150 Lakh}} \\
+        \LCC_B &= 58 + (4.5 \times 10) + 12 \text{ (modular upgrades)} = \mathbf{\text{Rs.~115 Lakh}}
+    \end{align*}
+    \textit{Verdict:} \textbf{Select Alternative B}---saves Rs.~35 Lakh over 10 years, guarantees offline lab islanding, and avoids Year-5 vendor lock-in.
+\end{itemize}
+
+\textbf{(e) Modelling \& Validation [4 Marks]:}
+Build a \textbf{Hybrid Cyber-Physical Model}: (1) Power-flow \& battery SoH stock-and-flow model; (2) Discrete-event state machine for grid-connected vs.\ islanded transitions; (3) 10-yr LCC Monte Carlo sensitivity model. \textit{Validation:} Replay 1-year campus load/weather data, run 30-day shadow-mode AI dispatch, and execute controlled weekend blackout switchover tests.
+
+\textbf{(f) Year-4 Failures \& Preventive Early Decisions [3 Marks]:}
+If smart meters drift, EV demand doubles, AI solar forecasts degrade, or the vendor exits: \textit{Immediate:} fall back to deterministic edge SoC rules, recalibrate CTs, and onboard a local OCPP integrator. \textit{Preventive:} open ICDs, 30\% switchgear headroom, automated ground-truth meter cross-checks, and in-house staff retained from Day 1.
+\end{answerbox}
+
+% ==============================================================================
+\section{Predicted Q4 \& Q5 (10 Marks): Public Service \& Co-Governance}
+% ==============================================================================
+\begin{predictbox}{Predicted Q4 --- Municipal Smart Waste Collection [2.5 + 2.5 = 5 Marks]}
+A city's waste trucks collect 120 tons/day against 160 tons/day generated; collection routes are fixed regardless of bin fill; segregation at source is manual and unverified; low-income wards lack smartphone access. Management proposes a citizen complaint app, and later considers replacing all manual ward supervisors with AI camera-based automated fining.
+\end{predictbox}
+
+\begin{answerbox}{Model Answer to Predicted Q4 (a)--(b)}
+\textbf{(a) Diagnosis \& Holistic Intervention [2.5 Marks]:}
+Root cause is \textbf{capacity deficit ($160 > 120\text{ tons/day}$)} plus \textbf{open-loop fixed routing} and \textbf{unverified source segregation}. A citizen complaint app is a symptomatic fix that excludes low-income non-smartphone wards and does not add truck/processing capacity. \textit{Intervention:} Combine dynamic fill-sensor route optimization with ward-level decentralized composting/MRFs and toll-free IVR/ward-kiosk reporting.
+
+\textbf{(b) AI Camera-Based Automated Fining [2.5 Marks]:}
+\textit{Gains:} Faster violation detection and reduced routine patrol load. \textit{New System Problems:} False-positive fines under poor lighting/occlusions, citizens dumping waste in unmonitored blind spots (displacement effect), data privacy backlash, and overload on dispute-resolution staff. \textit{Stakeholders:} Low-income residents face disproportionate fines without appeal support; ward supervisors shift from community educators to disputed-fine adjudicators unless paired with fair human review.
+\end{answerbox}
+
+\begin{predictbox}{Predicted Q5 --- Participatory Neighbourhood Safety \& Disaster Governance [5 Marks]}
+Imagine a smart neighbourhood where residents share responsibility with municipal emergency services for flood readiness, fire safety, and elderly medical alerts. Develop and analyse a technology-enabled governance system.
+\end{predictbox}
+
+\begin{answerbox}{Model Answer to Predicted Q5}
+\textbf{Purpose \& CATWOE:} Co-govern neighbourhood hazard readiness and rapid first-mile response while preserving resident privacy and preventing vigilante misuse.\\
+\textbf{Architecture:} (1) \textit{Multi-Channel Alert \& Sensor Layer:} IoT water-level/smoke nodes + low-tech SMS/IVR panic buttons for elderly residents; (2) \textit{Role-Based Dispatch \& Consent Engine:} Routes emergencies to municipal responders while alerting nearby verified resident volunteers only with opt-in consent and minimum-necessary location; (3) \textit{Joint Audit Dashboard:} Tracks response SLAs, drill readiness, and resource gaps.\\
+\textbf{Feedback \& Resilience:} \textit{Balancing loop:} Monthly community mock drills surface dead zones $\to$ update volunteer/sensor placement. \textit{Failure risk:} Alert fatigue or privacy leaks erode resident participation $\implies$ mitigate via strict escalation thresholds, ephemeral location tokens, and quarterly citizen--municipal governance reviews.
+\end{answerbox}
+
+% ==============================================================================
+\section{Predicted Paper 2 (45 Marks): High-Probability Domain Variations}
+% ==============================================================================
+To test your mastery of the \textit{System-Swap Playbook}, this second full-length mirror paper covers \textbf{Healthcare, Ride-Hailing, Metro Rail, University Examination, and AI Research Governance}.
+
+\subsection{Paper 2 --- Q1 (8 Marks): Statement Analysis}
+\begin{predictbox}{Paper 2 Q1 --- Analyse any four statements (2 Marks each)}
+\begin{enumerate}[label=\textbf{(\alph*)}, itemsep=2pt]
+    \item A hospital purchases FDA-cleared AI radiology software and high-speed PACS servers, yet radiologists miss urgent stroke cases because alert pop-ups appear in a separate portal not integrated into their primary viewing workflow.
+    \item A drone parcel-delivery startup verifies 30-minute hover endurance in calm indoor labs, yet 40\% of coastal deliveries fail mid-route due to headwinds and lithium battery voltage sag at $40^\circ\text{C}$.
+    \item A fintech fraud-detection model achieves 99.2\% precision at launch, yet after six months legitimate cross-border payments are routinely blocked because fraudsters adapted tactics and travel patterns shifted.
+    \item A smart classroom installs biometric facial attendance cameras that pass vendor accuracy tests, yet 15\% of students are marked absent during morning classes due to window glare and uncoordinated timetable room swaps.
+    \item An automated port terminal deploys independently certified cranes and AGVs (automated guided vehicles), yet ship turnaround slows down whenever two crane-to-AGV handoff zones experience minor timing jitter.
+\end{enumerate}
+\end{predictbox}
+
+\begin{answerbox}{Model Answers to Paper 2 Q1 (a)--(e)}
+\textbf{(a) Radiology AI Alert Fatigue \& Workflow Disconnect:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Socio-Technical Interface Mismatch \& Missing Human-Attention Flow.} Technical verification of the AI model ignores the human clinician's cognitive workflow and interface boundary.
+    \item \textit{System-Level Strategy:} Embed AI triage flags directly inside the primary PACS worklist via HL7/FHIR/DICOM ICDs, ranked by clinical urgency with single-click acknowledgment.
+\end{itemize}
+
+\textbf{(b) Coastal Drone Delivery Failures:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Verification Without Operational Validation (DIP Blindness).} Indoor lab tests omit exogenous Design Independent Parameters (headwinds, ambient heat, thermal battery derating).
+    \item \textit{System-Level Strategy:} Conduct environmental envelope validation (wind-tunnel + thermal chamber), enforce conservative State-of-Charge (SoC) reserve margins, and add dynamic wind-aware route abort logic.
+\end{itemize}
+
+\textbf{(c) Fintech Fraud Model Degradation:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Multi-Speed AI Life-Cycle Mismatch \& Concept Drift.} Adversarial actors and user behavior evolve in days/weeks while static model weights remain frozen.
+    \item \textit{System-Level Strategy:} Build a \textbf{Continuous Drift-Monitoring \& Shadow-Retraining Pipeline} with human-in-the-loop dispute feedback and confidence-based step-up authentication (OTP) rather than hard blocks.
+\end{itemize}
+
+\textbf{(d) Smart Classroom Biometric Attendance Failures:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Environmental DIP Interference \& Unsynchronized Process State.} Camera firmware is locally valid, but optical glare and unlinked timetable databases break system-level accuracy.
+    \item \textit{System-Level Strategy:} Synchronize camera schedules with the live registrar timetable API, add multi-angle/NFC fallback, and provide an instructor-approved exception-correction log.
+\end{itemize}
+
+\textbf{(e) Automated Port Crane--AGV Handoff Slowdown:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Principal Concept:} \textbf{Tight Temporal Coupling \& Buffer Starvation (Perrow).} Zero decoupling buffer between cranes and AGVs turns minor timing jitter into systemic cascade delays.
+    \item \textit{System-Level Strategy:} Introduce \textbf{Physical/Temporal Handoff Buffers} (decoupling transfer slots) and a unified real-time terminal operating system (TOS) with predictive slot reservation.
+\end{itemize}
+\end{answerbox}
+
+\subsection{Paper 2 --- Q2 (7 Marks): Ride-Hailing Surge \& Driver Gaming}
+\begin{predictbox}{Paper 2 Q2 --- Ride-Hailing Dispatch \& Surge Pricing Platform [3 + 2 + 2 = 7 Marks]}
+A city ride-hailing platform uses dynamic surge pricing to balance driver supply and rider demand. During evening rain, surge multipliers spike; drivers in nearby zones log off simultaneously for 10 minutes to artificially trigger higher surge, then log back in. Meanwhile, riders repeatedly cancel and rebook across apps searching for lower fares, overloading the matching engine. Platform revenue per trip rises, yet average passenger wait time doubles and driver churn worsens.
+\end{predictbox}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.88\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.3cm and 2.1cm,
+    var/.style={rectangle, draw=sePrimary, fill=seLightGray, rounded corners, thick, align=center, font=\footnotesize\sffamily, inner sep=4pt},
+    poslink/.style={-{Stealth[scale=1.1]}, thick, color=seSecondary},
+    neglink/.style={-{Stealth[scale=1.1]}, thick, color=seAccent, dashed}
+]
+    \node[var] (dem) {Peak Rain\\Demand};
+    \node[var, right=of dem] (surge) {Dynamic Surge\\Multiplier};
+    \node[var, right=of surge] (logoff) {Coordinated Driver\\Log-Offs};
+    \node[var, below=1.3cm of surge] (sup) {Active Driver\\Supply};
+
+    \draw[poslink] (dem) -- (surge) node[midway, above, font=\scriptsize\bfseries] {$(+)$};
+    \draw[poslink] (surge) -- (logoff) node[midway, above, font=\scriptsize\bfseries] {$(+)$};
+    \draw[neglink] (logoff) -- (sup) node[midway, below right, font=\scriptsize\bfseries] {$(-)$};
+    \draw[neglink] (sup) -- (surge) node[midway, left, font=\scriptsize\bfseries] {$(-)$};
+    \node[below=0.25cm of sup, font=\footnotesize\bfseries\color{seAccent}] {$R_1$: Artificial Scarcity Gaming};
+\end{tikzpicture}%
+}
+\caption{Paper 2 Q2 Causal Loop: Coordinated Driver Log-Offs Amplifying Surge ($R_1$).}
+\label{fig:p2_q2_cld}
+\end{figure}
+
+\begin{answerbox}{Model Answer to Paper 2 Q2}
+\textbf{(a) Purpose, Boundary \& Stakeholders [3 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Purpose:} Match urban riders and drivers reliably and fairly at predictable wait times and sustainable earnings.
+    \item \textit{Boundary:} Inside: dispatch engine, surge algorithm, driver/rider apps, cancellation/penalty rules, and user gaming behaviors. Outside: weather, city road traffic, fuel prices, competing apps.
+    \item \textit{Stakeholders:} \textbf{Platform Finance} views higher revenue/trip as \textit{success}; \textbf{Commuters \& Honest Drivers} view doubled wait times, volatile fares, and burnout as \textit{system failure}.
+\end{itemize}
+\textbf{(b) Causal Loop, Emergence \& Leverage [2 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Reinforcing Loop $R_1$ (Artificial Scarcity Gaming):} High Demand $\xrightarrow{(+)}$ Surge Spike $\xrightarrow{(+)}$ Coordinated Driver Log-offs $\xrightarrow{(-)}$ Active Driver Supply $\xrightarrow{(+)}$ Higher Surge Spike (even number of $(-)$ links $\implies R_1$).
+    \item \textit{Emergent Outcome:} \textbf{Artificial Supply Starvation \& Matching-Engine Thrashing} (riders spam cancel/rebook while drivers game log-offs).
+    \item \textit{Why Adding Dispatch Servers Fails:} Faster matching compute cannot create physical cars on the road; it only processes cancel/rebook churn faster.
+    \item \textit{Leverage Point (Meadows Level 5/9 --- Rules \& Smoothing Delays):} Replace instant hyper-local surge spikes with \textbf{Smoothed Time-Windowed Surge + Upfront Guaranteed Driver Bonus Blocks} for continuous online availability.
+\end{itemize}
+\textbf{(c) Operational Arrangement [2 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Actions:} (1) Smooth surge updates over 15-minute rolling spatial averages to defeat 10-minute log-off gaming; (2) Offer pre-committed rain/peak streak bonuses rather than volatile per-minute spikes.
+    \item \textit{Indicators:} (1) \textbf{Rider Cancel-to-Complete Ratio} and (2) \textbf{Driver Synchronized Log-Off Anomaly Rate}.
+    \item \textit{Feedback Rule:} When synchronized log-offs exceed 15\% in a zone, freeze surge escalation for 15 minutes and trigger pre-committed streak incentives for active nearby drivers.
+\end{itemize}
+\end{answerbox}
+
+\subsection{Paper 2 --- Q3 (20 Marks): Smart Metro Ticketing \& Crowd-Flow (10 Years)}
+\begin{predictbox}{Paper 2 Q3 --- AI-Enabled Metro Automated Fare Collection (AFC) \& Crowd System [20 Marks]}
+A metro rail authority plans a 10-year AI-enabled Automated Fare Collection (AFC) and station crowd-flow system across 30 stations. It must process 60,000 passengers/hour at peak, survive fiber cuts or cloud outages without trapping commuters at gates, and manage e-waste of gate controllers and NFC/QR readers.
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{Alternative A (Vendor Proprietary SaaS-Cloud):} Rs.~80 lakh initial, Rs.~18 lakh/yr support; proprietary gate firmware \& cloud fare engine; upgrades only by vendor; minimal internal IT; mandatory Year-6 hardware/cloud overhaul ($\approx \text{Rs.~70 lakh}$).
+    \item \textbf{Alternative B (Open-Standard Modular Edge-ABT):} Rs.~115 lakh initial, Rs.~10 lakh/yr support; open Account-Based Ticketing (ABT) \& ISO/IEC 14443/EMV ICDs; local station edge servers validate tokens offline; requires 4 in-house transit systems engineers.
+\end{itemize}
+Answer (a)--(f) following the W26 Q3 life-cycle engineering framework.
+\end{predictbox}
+
+\begin{answerbox}{Model Answer to Paper 2 Q3 (a)--(f)}
+\textbf{(a) Technical \& Information Elements + Uncertainties [3 Marks]:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Physical/Edge:} Motorized flap gates (fail-open on fire/power loss), NFC/QR/EMV readers, station edge servers + UPS, optical crowd-density counters.
+    \item \textit{Information/AI:} Central ABT clearinghouse, real-time telemetry bus, AI station-congestion \& headway forecaster, operator control room UI.
+    \item \textit{Uncertainties \& Design Impact:} Ridership doubling, new payment standards (UPI/wearables), fiber cuts $\implies$ open reader ICDs, offline store-and-forward edge validation, and 40\% gate throughput headroom.
+\end{itemize}
+\textbf{(b) Why Buying Gates \& Software $\neq$ Realization [3 Marks]:}
+Requires \textbf{Four Concurrent Lifecycles}: civil station conduit retrofits (Installation), station-staff emergency drill training \& spare flap motors (Support), daily reconciliation SOPs (Operation), and certified PCB/UPS recycling (Disposal). Unvalidated gates can jam peak crowds during fiber cuts.
+
+\textbf{(c) Five Life-Cycle Stages \& Interactions [3 Marks]:}
+(1) \textit{Concept:} Mandate fail-open fire safety \& 24-hr offline edge validation $\implies$ shapes gate hardware \& power UPS sizing; (2) \textit{Design:} Separate payment clearing (cloud) from gate actuation (edge $<200\text{ ms}$) $\implies$ guarantees zero queue stalls during WAN drops; (3) \textit{Deployment:} Nightly off-peak shadow runs before live commuter cutover; (4) \textit{Operation:} Weekly reader optical cleaning \& AI crowd-model recalibration; (5) \textit{Renewal:} Swap QR/NFC reader modules independently of steel gate turnstiles at Year 5--7.
+
+\textbf{(d) DDP / DIP / TPM \& 10-Year LCC Trade-Off [4 Marks]:}
+\textit{DIPs:} Peak commuter surges, monsoon humidity, RBI/NPCI payment rules, fire-safety codes. \textit{DDPs:} Proprietary vs.\ open ABT ICDs; cloud-only vs.\ edge validation; in-house vs.\ vendor ops. \textit{TPMs:} Gate throughput ($\ge 35\text{ pax/min/gate}$), offline $A_o$, fare settlement latency, 10-yr LCC.
+\begin{align*}
+    \LCC_A &= 80 + (18 \times 10) + 70 \text{ (Yr-6 overhaul)} = \mathbf{\text{Rs.~330 Lakh}} \\
+    \LCC_B &= 115 + (10 \times 10) + 25 \text{ (modular reader swaps)} = \mathbf{\text{Rs.~240 Lakh}}
+\end{align*}
+\textit{Verdict:} \textbf{Select Alternative B}---saves Rs.~90 Lakh over 10 years, prevents commuter lock-in at gates during WAN outages, and allows multi-vendor payment evolution.
+
+\textbf{(e) Modelling \& Validation [4 Marks]:}
+Use a \textbf{Hybrid Discrete-Event Pedestrian + Network Failover Model}: simulate station concourse queues (stock-and-flow), gate state machines (\texttt{Online}, \texttt{Offline-Cache}, \texttt{Fire-FailOpen}), and peak-hour arrival bursts. \textit{Validation:} Calibrate against historical smart-card tap logs, run single-station shadow mode, and execute simulated fiber-cut \& fire-alarm fail-open drills.
+
+\textbf{(f) Year-4 Failures \& Preventive Early Decisions [3 Marks]:}
+For dirty QR lenses, festival crowd spikes, AI crowd-model drift, or vendor exit: \textit{Immediate:} switch affected gates to offline allow-list/manual ticket check, clean optics, retrain crowd model, and use open ABT specs to onboard a new integrator. \textit{Preventive:} modular quick-release reader mounts, open EMV/ABT ICDs, automated ground-truth turnstile logs, and in-house SE team from Day 1.
+\end{answerbox}
+
+\subsection{Paper 2 --- Q4 \& Q5 (10 Marks): University Exams \& AI Research}
+\begin{predictbox}{Paper 2 Q4 --- University Examination \& Re-evaluation Bottleneck [2.5 + 2.5 = 5 Marks]}
+A university exam cell receives 12,000 answer scripts per semester while manual evaluators process 6,000/month; student IDs in exam halls, hostel records, and fee portals are unlinked; physically challenged students struggle with online forms. Management proposes a student portal, and later considers replacing all human evaluators with an AI automated grading engine.
+\end{predictbox}
+
+\begin{answerbox}{Model Answer to Paper 2 Q4 (a)--(b)}
+\textbf{(a) Diagnosis \& Holistic Intervention [2.5 Marks]:}
+Root cause is \textbf{evaluation capacity deficit ($12{,}000 > 6{,}000/\text{mo}$)} plus \textbf{fragmented identity silos} and \textbf{accessibility gaps}. A student form portal only speeds intake while leaving grading delays and ID mismatches untouched. \textit{Intervention:} Unify student identity via a single Academic Registry ID, digitize scripts into a double-blind rubric-assisted marking workflow, and provide assisted exam-cell helpdesks.
+
+\textbf{(b) Replacing All Evaluators with AI Automated Grading [2.5 Marks]:}
+\textit{Gains:} Rapid turnaround and consistent rubric application on objective/short answers. \textit{New System Problems:} Bias against creative/unconventional proofs, adversarial prompt-gaming by students, catastrophic SPOF before degree deadlines, and zero human accountability for borderline fail/pass cases. \textit{Stakeholders:} Students lose fair appeal transparency; faculty shift from mentors to AI-dispute adjudicators unless AI is restricted to \textit{pre-screening/assisted grading with mandatory human sign-off}.
+\end{answerbox}
+
+\begin{predictbox}{Paper 2 Q5 --- Departmental AI Research \& Academic Integrity Co-Governance [5 Marks]}
+Imagine a university department where students and faculty share responsibility for governing generative AI use in coursework, research reproducibility, and fair attribution. Develop and analyse a technology-enabled governance system.
+\end{predictbox}
+
+\begin{answerbox}{Model Answer to Paper 2 Q5}
+\textbf{Purpose \& CATWOE:} Co-govern transparent, ethical AI augmentation in learning and research while protecting student privacy and avoiding false-positive plagiarism accusations.\\
+\textbf{Architecture:} (1) \textit{AI Disclosure \& Provenance Ledger:} Lightweight template where students/researchers log prompts, model versions, and human verification steps alongside submissions; (2) \textit{Reproducibility \& Sandbox Portal:} Provides department-hosted open/audited LLMs with zero third-party data retention; (3) \textit{Joint Review Panel Dashboard:} Student--faculty committee reviews anonymized dispute trends and updates acceptable-use rubrics each semester.\\
+\textbf{Feedback \& Resilience:} \textit{Balancing loop:} High false-flag rates from naive ``AI detectors'' trigger rubric refinement toward oral/process defense rather than punitive automated bans. \textit{Failure risk:} Punitive surveillance drives covert AI use $\implies$ mitigate by rewarding honest disclosure and assessing design reasoning directly.
+\end{answerbox}
+
+% ==============================================================================
+\section{Quantitative RAMS, Availability \& LCC Drill Bank}
+% ==============================================================================
+Even when the End-Sem is predominantly qualitative/architectural, Q3(d) or a sub-part can include quantitative Reliability, Availability, or Life-Cycle Cost calculations. Keep these 4 solved drills ready.
+
+\begin{answerbox}{Drill 1: Series-Parallel Reliability \& Redundancy Trade-Off}
+\textbf{Problem:} An edge water-controller has 3 series modules: Flow Sensor ($\MTBF = 2{,}000\text{ hr}$), Edge CPU ($\MTBF = 5{,}000\text{ hr}$), and LoRa Radio ($\MTBF = 2{,}500\text{ hr}$). (a) Find system $\MTBF$ and $R(100\text{ hr})$. (b) If the Flow Sensor is duplicated in active parallel redundancy, find the new $R_{\text{sys}}(100\text{ hr})$.\\
+\textbf{Solution:}
+\begin{align*}
+    \lambda_1 &= \frac{1}{2000} = 0.0005, \quad \lambda_2 = \frac{1}{5000} = 0.0002, \quad \lambda_3 = \frac{1}{2500} = 0.0004\text{ hr}^{-1} \\
+    \lambda_{\text{sys}} &= 0.0005 + 0.0002 + 0.0004 = 0.0011\text{ hr}^{-1} \implies \MTBF_{\text{sys}} = \frac{1}{0.0011} \approx \mathbf{909.1\text{ hr}} \\
+    R(100) &= e^{-0.0011 \times 100} = e^{-0.11} \approx \mathbf{0.8958 \; (89.58\%)}
+\end{align*}
+For dual parallel Flow Sensors: $R_1(100) = e^{-0.05} \approx 0.95123$, so $R_{1,p}(100) = 1 - (1 - 0.95123)^2 = 1 - (0.04877)^2 = 0.99762$. Remaining series reliability: $R_{2,3}(100) = e^{-(0.0002+0.0004)\times 100} = e^{-0.06} \approx 0.94176$.
+\[
+    R_{\text{new}}(100) = 0.99762 \times 0.94176 \approx \mathbf{0.9395 \; (93.95\%)}
+\]
+\end{answerbox}
+
+\begin{answerbox}{Drill 2: Inherent vs.\ Operational Availability (Vendor vs.\ In-House)}
+\textbf{Problem:} A campus system has $\MTBF = 1{,}000\text{ hr}$ and repair time $\MTTR = 2\text{ hr}$. Under Vendor Cloud (Alt~A), administrative ticket + spares delay adds $46\text{ hr}$ ($\MDT = 48\text{ hr}$). Under In-House Edge (Alt~B), spares are on-site ($\MDT = 4\text{ hr}$). Compare $A_i$ and $A_o$.\\
+\textbf{Solution:}
+\[
+    A_i = \frac{1000}{1000 + 2} = \mathbf{99.80\%}, \quad A_{o,A} = \frac{1000}{1000 + 48} = \mathbf{95.42\%}, \quad A_{o,B} = \frac{1000}{1000 + 4} = \mathbf{99.60\%}.
+\]
+\textit{Systems Insight:} Inherent availability ($A_i$) looks identical, but Operational Availability ($A_o$) exposes the hidden logistics/support bottleneck! Over a year ($8{,}760\text{ hr}$), Alt~A suffers $\approx 401\text{ hr}$ of downtime vs.\ only $\approx 35\text{ hr}$ for Alt~B.
+\end{answerbox}
+
+\begin{answerbox}{Drill 3: 10-Year Discounted LCC Break-Even Analysis}
+\textbf{Problem:} Alternative~X costs Rs.~30L upfront + Rs.~12L/yr OpEx. Alternative~Y costs Rs.~60L upfront + Rs.~6L/yr OpEx. At discount rate $r = 10\%$ ($\text{PVIFA}(10\%, 10) \approx 6.145$), which has lower 10-year NPV LCC, and what is the undiscounted payback period?\\
+\textbf{Solution:}
+\begin{align*}
+    \LCC_{X,\text{NPV}} &= 30 + 12(6.145) = 30 + 73.74 = \mathbf{\text{Rs.~103.74 Lakh}} \\
+    \LCC_{Y,\text{NPV}} &= 60 + 6(6.145) = 60 + 36.87 = \mathbf{\text{Rs.~96.87 Lakh}}
+\end{align*}
+\textit{Payback:} Extra CapEx $= 60 - 30 = \text{Rs.~30L}$; annual OpEx savings $= 12 - 6 = \text{Rs.~6L/yr}$. Undiscounted payback $= 30 / 6 = \mathbf{5.0\text{ years}}$. Thus Alternative~Y wins on 10-year LCC.
+\end{answerbox}
+
+% ==============================================================================
+\section{Open-Book 3-Hour Exam Execution \& Common Traps}
+% ==============================================================================
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{2.2cm}p{2.4cm}p{4.6cm}X}
+\toprule
+\textbf{Question} & \textbf{Time Budget} & \textbf{Mandatory Scoring Checklist} & \textbf{Fatal Trap to Avoid} \\
+\midrule
+\textbf{Q1 (8 Marks)} & 30 mins ($\sim 7$m/part) & Pick best 4; state exact SE concept + 1 concrete strategy per part. & Merely agreeing/disagreeing or writing generic software tips. \\
+\textbf{Q2 (7 Marks)} & 30 mins & Explicit purpose \& boundary; 2 stakeholders; signed CLD ($+$/$-$/$//$); leverage point + 2 actions + 2 KPIs. & Omitting loop polarity ($R/B$) or proposing ``add more servers'' as the fix. \\
+\textbf{Q3 (20 Marks)} & 75 mins & Explicit assumptions; 4 concurrent lifecycles; 5 stages; DDP/DIP/TPM + LCC math; hybrid model + V\&V; Year-4 prevention. & Choosing Alt A because Year-0 CapEx is lower; forgetting disposal/e-waste. \\
+\textbf{Q4 (5 Marks)} & 22 mins & Capacity math ($\text{In} > \text{Out}$); structural silos; AI gains + new SPOFs/equity risks + stakeholders. & Claiming a mobile app or AI kiosk solves fragmented downstream labs. \\
+\textbf{Q5 (5 Marks)} & 23 mins & CATWOE framing; layered architecture; privacy vs.\ agency dialectic; feedback \& pilot validation. & Designing a top-down surveillance portal without student consent/agency. \\
+\bottomrule
+\end{tabularx}
+\caption{180-Minute Open-Book Exam Execution Plan (45 Marks Total).}
+\label{tab:exam_time_plan}
+\end{table}
+
+% ==============================================================================
+\section{Final Worked System-Swap: Autonomous Campus Shuttle Fleet (Q3-Style)}
+% ==============================================================================
+To cement your ability to handle \textit{any} 20-mark cyber-physical lifecycle question, here is a rapid worked outline for an \textbf{AI-Enabled Autonomous/Electric Campus Shuttle System} (10-year horizon) comparing \textit{Alternative A (Proprietary Turnkey Fleet Cloud)} vs.\ \textit{Alternative B (Open-Standard Modular Fleet + Local Edge Dispatch)}:
+
+\begin{answerbox}{Rapid Q3-Style Blueprint: Electric Campus Shuttle Fleet}
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{(a) Technical \& Info Elements + Uncertainties:} \textit{Physical:} EV shuttles, fast chargers, depot bays, roadside V2X beacons. \textit{Info/AI:} Fleet dispatch server, battery SoH predictor, student ETA app, maintenance log DB. \textit{Uncertainties:} Monsoon flooding, battery degradation, student timetable shifts $\implies$ modular battery packs, open OCPP chargers, weather-resilient routing.
+    \item \textbf{(b) Buying Shuttles $\neq$ System Realization:} Requires \textbf{4 Concurrent Lifecycles}: charging substation civil works, driver/technician training, spare-tire/battery depot logistics, and end-of-life EV battery recycling.
+    \item \textbf{(c) 5 ISO Stages:} Concept (mandate open OCPP/GTFS-RT APIs) $\to$ Design (local depot dispatch fallback if cloud drops) $\to$ Deployment (shadow-mode route timing validation) $\to$ Operation (quarterly brake/battery SoH checks) $\to$ Renewal (swap degraded battery packs at Yr 6 without scrapping chassis).
+    \item \textbf{(d) DDP/DIP/TPM \& LCC:} \textit{DIPs:} Campus road slopes, monsoon rain, electricity tariffs. \textit{DDPs:} Proprietary vs.\ open OCPP/telematics; depot charging power. \textit{TPMs:} Peak headway ($\le 5\text{ min}$), fleet $A_o \ge 98\%$, cost/passenger-km, 10-yr LCC. Open modular Alternative~B avoids Yr-6 proprietary telematics/charger replacement and wins on 10-yr LCC.
+    \item \textbf{(e) Modelling \& Validation:} Hybrid Discrete-Event Bus-Stop Queue + Energy Stock-and-Flow model; validate via GPS headway replay, 2-week dry-run timetable trials, and simulated charger-outage drills.
+    \item \textbf{(f) Year-4 Degradation:} GPS multipath in tree cover, doubled hostel ridership, battery range drop, vendor exit $\implies$ add wheel-odometry/UWB beacons, deploy larger headway buffers, retrain SoH predictor, and use open OCPP/GTFS ICDs to onboard any third-party maintenance partner.
+\end{itemize}
+\end{answerbox}

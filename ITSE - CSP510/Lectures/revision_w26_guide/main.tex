@@ -1,0 +1,51 @@
+% ==============================================================================
+% main.tex - Master Driver for CSL510 Rapid Revision \& End-Sem W26 Guide
+% ==============================================================================
+\documentclass[11pt, a4paper, oneside]{book}
+
+\input{rev_preamble}
+
+\begin{document}
+
+% --- Compact Title Page ---
+\pagenumbering{gobble}
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\Large\sffamily\color{seSecondary}\textbf{VISVESVARAYA NATIONAL INSTITUTE OF TECHNOLOGY, NAGPUR}}\\[0.3cm]
+    {\normalsize\sffamily\color{seDarkGray}Course: CSL510 / CSP510 --- Introduction to Systems Engineering}\\[1.5cm]
+    
+    \rule{\linewidth}{1.5pt}\\[0.5cm]
+    {\Huge\bfseries\sffamily\color{sePrimary} SYSTEMS ENGINEERING}\\[0.3cm]
+    {\LARGE\bfseries\sffamily\color{seSecondary} Rapid Revision Notes (1--2 Line Digest)}\\
+    {\LARGE\bfseries\sffamily\color{seSecondary} \& End-Sem W26 Model Answer Playbook}\\[0.5cm]
+    \rule{\linewidth}{1.5pt}\\[1.2cm]
+
+    \begin{tcolorbox}[colback=seLightGray, colframe=sePrimary, width=0.9\textwidth, arc=3pt, boxrule=1pt]
+        \centering\small\sffamily
+        \textbf{Designed Specifically for Open-Book, Open-Notes Examinations}\\[0.4em]
+        \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+            \item \textbf{Part I (Pages 3--14):} Complete 6-Day Syllabus Digest --- Every single concept, framework, and formula condensed into 1--2 crisp, exam-ready lines.
+            \item \textbf{Part II (Pages 15--28):} End-Sem W26 (45 Marks) Full Model Solutions + \textit{System-Agnostic Plug-and-Play Templates} so you can answer even when the exam swaps the target system.
+            \item \textbf{Part III (Pages 29--38):} High-Probability Predicted End-Sem Questions (W26 Mirror) with complete model answers across new domains.
+        \end{itemize}
+    \end{tcolorbox}
+
+    \vfill
+    {\small\sffamily\color{seDarkGray} Target Length: 35--40 Pages $\cdot$ Based on Lectures by Dr.~Anil S.~Mokhade \& End-Sem W26 Paper}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\tableofcontents
+\clearpage
+
+% --- Part I: Rapid Revision Notes (10-15 Pages) ---
+\include{rev_part1_notes}
+
+% --- Part II: End-Sem W26 Solutions \& Universal Templates ---
+\include{rev_part2_w26_solutions}
+
+% --- Part III: Predicted Questions \& Solutions ---
+\include{rev_part3_predictions}
+
+\end{document}

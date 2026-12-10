@@ -1,0 +1,36 @@
+Registered pretty printers for UE4 classes
+Breakpoint 1 at 0x1154: file worker_stats.c, line 4.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.archlinux.org>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+
+Breakpoint 1, updateStats (stats=0x7fffffffd290, workerID=0) at worker_stats.c:4
+4	    stats[workerID]++;
+$1 = 0
+#0  updateStats (stats=0x7fffffffd290, workerID=0) at worker_stats.c:4
+#1  0x00005555555551ef in main () at worker_stats.c:11
+
+Breakpoint 1, updateStats (stats=0x7fffffffd290, workerID=1) at worker_stats.c:4
+4	    stats[workerID]++;
+
+Breakpoint 1, updateStats (stats=0x7fffffffd290, workerID=2) at worker_stats.c:4
+4	    stats[workerID]++;
+
+Breakpoint 1, updateStats (stats=0x7fffffffd290, workerID=3) at worker_stats.c:4
+4	    stats[workerID]++;
+
+Breakpoint 1, updateStats (stats=0x7fffffffd290, workerID=4) at worker_stats.c:4
+4	    stats[workerID]++;
+$2 = 4
+#0  updateStats (stats=0x7fffffffd290, workerID=4) at worker_stats.c:4
+#1  0x00005555555551ef in main () at worker_stats.c:11
+A debugging session is active.
+
+	Inferior 1 [process 7069] will be killed.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]

@@ -1,0 +1,136 @@
+% ==============================================================================
+% rev_preamble.tex - Compact High-Density Styling for Revision \& W26 Guide
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, margin=0.8in, top=0.9in, bottom=0.85in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{centernot}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc, calc, fit, backgrounds}
+\usepackage{hyperref}
+
+% --- Color Palette ---
+\definecolor{sePrimary}{RGB}{18, 48, 88}      % Deep Navy Blue
+\definecolor{seSecondary}{RGB}{0, 119, 182}   % Vibrant Cerulean
+\definecolor{seAccent}{RGB}{214, 40, 40}      % Alert / Emphasis Red
+\definecolor{seGreen}{RGB}{42, 157, 143}      % Synthesis / Validation Teal
+\definecolor{seAmber}{RGB}{233, 196, 106}     % Highlight / Caution Amber
+\definecolor{seLightGray}{RGB}{244, 246, 249} % Soft Box Background
+\definecolor{seDarkGray}{RGB}{60, 66, 75}     % Body Text Slate
+\definecolor{sePurple}{RGB}{106, 76, 147}     % Dialectic / Emergence Purple
+
+% --- Typography \& Spacing ---
+\color{seDarkGray}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0em}
+\setlist{itemsep=2pt, topsep=2pt, leftmargin=1.5em}
+
+% --- Header and Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{22pt}
+\addtolength{\topmargin}{-8pt}
+\fancyhead[L]{\footnotesize\sffamily\color{sePrimary}\textbf{CSL510: Systems Engineering}}
+\fancyhead[R]{\footnotesize\sffamily\color{seDarkGray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\sffamily\color{seDarkGray}Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% --- Section Formatting ---
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\sffamily\color{sePrimary}}
+  {\chaptertitlename\ \thechapter}{10pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-15pt}{12pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\sffamily\color{sePrimary}}
+  {\thesection}{0.7em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\sffamily\color{seSecondary}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\small\bfseries\sffamily\color{seDarkGray}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{5pt}{2pt}
+
+% --- TColorBox Environments ---
+\tcbuselibrary{breakable, skins}
+
+\newtcolorbox{templatebox}[1]{
+    enhanced, breakable,
+    colback=seSecondary!6, colframe=seSecondary,
+    coltitle=white, fonttitle=\bfseries\sffamily\small,
+    title={UNIVERSAL PLUG-AND-PLAY TEMPLATE: #1},
+    arc=2pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=5pt, after skip=5pt
+}
+
+\newtcolorbox{answerbox}[1]{
+    enhanced, breakable,
+    colback=white, colframe=sePrimary,
+    coltitle=white, fonttitle=\bfseries\sffamily\small,
+    title={#1},
+    arc=2pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=5pt
+}
+
+\newtcolorbox{examtipbox}[1]{
+    enhanced, breakable,
+    colback=seAmber!14, colframe=seAmber!75!black,
+    coltitle=black, fonttitle=\bfseries\sffamily\small,
+    title={EXAM STRATEGY: #1},
+    arc=2pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=5pt
+}
+
+\newtcolorbox{predictbox}[1]{
+    enhanced, breakable,
+    colback=sePurple!6, colframe=sePurple,
+    coltitle=white, fonttitle=\bfseries\sffamily\small,
+    title={PREDICTED QUESTION: #1},
+    arc=2pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=5pt, after skip=4pt
+}
+
+% --- Math \& Domain Macros ---
+\newcommand{\Sys}{\mathcal{S}}
+\newcommand{\StateSpace}{\mathcal{X}}
+\newcommand{\InputSpace}{\mathcal{U}}
+\newcommand{\OutputSpace}{\mathcal{Y}}
+\newcommand{\MTBF}{\text{MTBF}}
+\newcommand{\MTTR}{\text{MTTR}}
+\newcommand{\MDT}{\text{MDT}}
+\newcommand{\LCC}{\text{LCC}}
+
+% --- Hyperref Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=sePrimary,
+    urlcolor=seSecondary,
+    citecolor=sePrimary,
+    pdftitle={CSL510 Systems Engineering - Rapid Revision \& End-Sem W26 Guide},
+    pdfauthor={VNIT Nagpur Study Companion}
+}

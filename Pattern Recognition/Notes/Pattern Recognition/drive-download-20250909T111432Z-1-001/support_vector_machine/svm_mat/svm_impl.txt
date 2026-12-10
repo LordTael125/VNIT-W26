@@ -1,0 +1,39 @@
+ 
+A=[1 1;2 1;1 2;2 2;1.5 1.5;4 4;4 5; 5 4;5 5;4.5 4.5]
+d=[-ones(5,1);ones(5,1)]
+Q=(A*A').*(d*d')
+g=-ones(10,1)
+Bequ=d'
+bequ=[0]
+B=[]
+b=[]
+LB=zeros(10,1)
+u=quadprog(Q,g,B,b,Bequ,bequ,LB)
+
+
+A=[1 1;2 5;5 5;4 5]
+d=[-ones(2,1);ones(2,1)]
+Q=(A*A').*(d*d')
+g=-ones(4,1)
+Bequ=d'
+bequ=[0]
+B=[]
+b=[]
+LB=zeros(4,1)
+u=quadprog(Q,g,B,b,Bequ,bequ,LB)
+w=(A')*(u.*d)
+
+A=[1 2;2 5;7 3;8 5]
+d=[-ones(2,1);ones(2,1)]
+Q=(A*A').*(d*d')
+g=-ones(4,1)
+Bequ=d'
+bequ=[0]
+B=[]
+b=[]
+LB=zeros(4,1)
+u=quadprog(Q,g,B,b,Bequ,bequ,LB)
+w=(A')*(u.*d)
+
+
+

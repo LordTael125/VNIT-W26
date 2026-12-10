@@ -1,0 +1,25 @@
+=== small sequential (2 reps) ===
+Successful: 980
+ExecutionTime: 0.000083 s
+Successful: 980
+ExecutionTime: 0.000085 s
+=== small conc workers=4 (2 reps) ===
+Successful: 980
+ExecutionTime: 0.000234 s
+Successful: 980
+ExecutionTime: 0.000235 s
+=== large sequential (2 reps) ===
+Successful: 9800
+ExecutionTime: 0.000741 s
+Successful: 9800
+ExecutionTime: 0.000970 s
+=== large conc workers=2 (2 reps) ===
+Successful: 9800
+ExecutionTime: 0.002210 s
+Successful: 9800
+ExecutionTime: 0.001945 s
+=== large conc workers=4 (2 reps) ===
+Successful: 9800
+ExecutionTime: 0.002271 s
+Successful: 9800
+ExecutionTime: 0.002378 s

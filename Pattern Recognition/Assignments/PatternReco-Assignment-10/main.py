@@ -616,6 +616,12 @@ def documentation():
     return send_from_directory(docs_dir, 'index.html')
 
 
+@app.route('/dataset/<path:filename>')
+def serve_dataset_image(filename):
+    """Serves bundled dataset images for visual thumbnail previews."""
+    return send_from_directory(app.config['DATASET_FOLDER'], filename)
+
+
 @app.route('/upload', methods=['POST'])
 def upload_image():
     """Handles image upload or sample dataset selection."""

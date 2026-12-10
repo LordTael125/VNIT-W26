@@ -1,0 +1,53 @@
+=== Part F Comparison (data/small.log, workers=2, -fault=true) ===
+
+--- Baseline (evidence/baseline/main.go, workers=2, fault=true) ---
+Mode: conc (workers=2)
+Total: 1000
+Malformed: 20
+Valid: 980
+Successful: 923
+Failed: 57
+LoginCount: 314
+FailedLoginCounts: map[10.10.1.1:76 10.10.1.10:32 10.10.1.2:31 10.10.1.3:31 10.10.1.4:32 10.10.1.5:31 10.10.1.6:31 10.10.1.7:32 10.10.1.8:31 10.10.1.9:31]
+FlaggedIPs (>=5): [10.10.1.1 10.10.1.10 10.10.1.2 10.10.1.3 10.10.1.4 10.10.1.5 10.10.1.6 10.10.1.7 10.10.1.8 10.10.1.9]
+MostAccessedResources (63): [file3.txt file4.txt file5.txt]
+DuplicateTerminalIDs: 0
+MissingIDs: 0
+Accounting: PASS
+ExecutionTime: 0.000361 s
+
+--- Modified (main.go, workers=2, fault=true, 3-high:1-norm + high-prio retry) ---
+Mode: conc (workers=2)
+Total: 1000
+Malformed: 20
+Valid: 980
+Successful: 945
+SuccessfulHighPriority: 380
+Failed: 35
+RetryAttempts: 22
+LoginCount: 314
+FailedLoginCounts: map[10.10.1.1:80 10.10.1.10:34 10.10.1.2:33 10.10.1.3:33 10.10.1.4:34 10.10.1.5:33 10.10.1.6:33 10.10.1.7:34 10.10.1.8:33 10.10.1.9:33]
+FlaggedIPs (>=5): [10.10.1.1 10.10.1.10 10.10.1.2 10.10.1.3 10.10.1.4 10.10.1.5 10.10.1.6 10.10.1.7 10.10.1.8 10.10.1.9]
+MostAccessedResources (63): [file3.txt file4.txt file5.txt]
+DuplicateTerminalIDs: 0
+MissingIDs: 0
+Accounting: PASS
+ExecutionTime: 0.000317 s
+
+--- First 16 Dispatch Events (evidence/dispatch.txt) ---
+ID=3 HIGH
+ID=6 HIGH
+ID=9 HIGH
+ID=1 NORMAL
+ID=10 HIGH
+ID=12 HIGH
+ID=15 HIGH
+ID=2 NORMAL
+ID=18 HIGH
+ID=20 HIGH
+ID=21 HIGH
+ID=4 NORMAL
+ID=24 HIGH
+ID=27 HIGH
+ID=30 HIGH
+ID=5 NORMAL

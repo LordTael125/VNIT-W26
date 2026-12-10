@@ -1,0 +1,38 @@
+Prepare PPTS for following answers with some meaningful examples
+
+1. What is the meaning of random variable,random experiments?
+
+2. What are probability axioms?
+
+3. Which are basic probability rules?
+
+4. What is the advantage of represting data using probability distribution?
+
+5. What is the concept of PGF? What is the practical utility?
+
+6. Which are common distributions , both discrete and continous?
+
+7. How you will estimate parameters of distributions from the data?
+
+8. How you will find out distributions of X1+X2,X1/X2,X1-X2 if X1 and X2 are random variables?
+
+9. How you will find out distribution of f(X) where X is random variable?
+
+10. what is expected value and variance? How will you find out for any distribution?
+
+11. What is the utility of normal distribution?
+
+12. Explain central limit theorem.
+
+13. What is joint distribution and marginal distribution?
+
+14.How will you find out marginal distribution in case of joint normal distribution?
+
+15. What is bays theorem? How it is used in classification?
+
+16. How will you find that some data is following certain distribution?
+
+References
+
+Probability for Computer Science: Trivedi
+Pattern Recognition: Theodoridis

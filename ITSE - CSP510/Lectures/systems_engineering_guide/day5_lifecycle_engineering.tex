@@ -159,8 +159,8 @@ The systems engineering paradigm rejects this narrow view. Systems Engineering r
         Hazardous waste planning $\longrightarrow$ Disassembly procedures $\longrightarrow$ Material recycling streams $\longrightarrow$ Environmental site remediation.
     };
     
-    \draw[thick, dashed, color=sePrimary] (-5.6, 5.2) -- (-5.6, -0.6);
-    \node[rotate=90, font=\footnotesize\bfseries\color{sePrimary}] at (-6.0, 2.25) {CONCURRENT PROGRESSION (Day 1 Onward)};
+    \draw[thick, dashed, color=sePrimary] ([xshift=-0.4cm]lc3.west |- lc1.north) ++(0, 0.2) -- ([xshift=-0.4cm]lc3.west |- lc4.south) ++(0, -0.2);
+    \node[rotate=90, font=\footnotesize\bfseries\color{sePrimary}] at ([xshift=-0.85cm]lc3.west |- 0,2.25) {CONCURRENT PROGRESSION (Day 1 Onward)};
 \end{tikzpicture}%
 }
 \caption{The Four Concurrent Life Cycles of Systems Engineering (Slide Fig.~2).}
@@ -307,21 +307,21 @@ The preeminent systems engineering process framework used across aerospace, defe
     trace/.style={<->, dashed, thick, color=seAccent}
 ]
     % Left side (Decomposition & Definition)
-    \node[vbox] (l1) at (0, 6) {\textbf{Concept of Operations (ConOps)}\\Stakeholder Needs};
-    \node[vbox] (l2) at (1.5, 4.5) {\textbf{System Requirements}\\System Specification (Type A)};
-    \node[vbox] (l3) at (3.0, 3.0) {\textbf{Subsystem Architecture}\\Allocated Spec (Type B)};
-    \node[vbox] (l4) at (4.5, 1.5) {\textbf{Detailed Component Design}\\Schematics, Module Specs};
+    \node[vbox] (l1) at (0, 6.4) {\textbf{Concept of Operations (ConOps)}\\Stakeholder Needs};
+    \node[vbox] (l2) at (1.7, 4.8) {\textbf{System Requirements}\\System Specification (Type A)};
+    \node[vbox] (l3) at (3.4, 3.2) {\textbf{Subsystem Architecture}\\Allocated Spec (Type B)};
+    \node[vbox] (l4) at (5.0, 1.6) {\textbf{Detailed Component Design}\\Schematics, Module Specs};
 
     % Bottom (Implementation)
-    \node[rectangle, draw=seGreen!80!black, fill=seGreen!20, thick, rounded corners, minimum width=4cm, minimum height=0.8cm, align=center, font=\small\bfseries\sffamily] (bot) at (6, 0) {
+    \node[rectangle, draw=seGreen!80!black, fill=seGreen!20, thick, rounded corners, minimum width=4.2cm, minimum height=0.8cm, align=center, font=\small\bfseries\sffamily] (bot) at (9.5, 0) {
         IMPLEMENTATION\\Coding \& Fabrication
     };
 
     % Right side (Integration, Verification & Validation)
-    \node[rightvbox] (r4) at (7.5, 1.5) {\textbf{Component / Unit Testing}\\Code Coverage, Hardware Testing};
-    \node[rightvbox] (r3) at (9.0, 3.0) {\textbf{Subsystem Integration Test}\\Interface \& Protocol Verification};
-    \node[rightvbox] (r2) at (10.5, 4.5) {\textbf{System Verification}\\``Built the System Right?''};
-    \node[rightvbox] (r1) at (12.0, 6) {\textbf{System Validation}\\``Built the Right System?''};
+    \node[rightvbox] (r4) at (14.0, 1.6) {\textbf{Component / Unit Testing}\\Code Coverage, Hardware Testing};
+    \node[rightvbox] (r3) at (15.6, 3.2) {\textbf{Subsystem Integration Test}\\Interface \& Protocol Verification};
+    \node[rightvbox] (r2) at (17.3, 4.8) {\textbf{System Verification}\\``Built the System Right?''};
+    \node[rightvbox] (r1) at (19.0, 6.4) {\textbf{System Validation}\\``Built the Right System?''};
 
     % Left Downward Flow
     \draw[-{Stealth[scale=1.2]}, very thick, color=sePrimary] (l1) -- (l2);
@@ -342,8 +342,8 @@ The preeminent systems engineering process framework used across aerospace, defe
     \draw[trace] (l1) -- (r1) node[midway, above, font=\tiny\bfseries\color{seAccent}] {OPERATIONAL VALIDATION};
 
     % Top labels
-    \node[font=\small\bfseries\sffamily\color{sePrimary}] at (1.5, 6.8) {DECOMPOSITION \& DEFINITION};
-    \node[font=\small\bfseries\sffamily\color{seSecondary}] at (10.5, 6.8) {INTEGRATION \& EVALUATION};
+    \node[font=\small\bfseries\sffamily\color{sePrimary}] at (1.5, 7.3) {DECOMPOSITION \& DEFINITION};
+    \node[font=\small\bfseries\sffamily\color{seSecondary}] at (17.5, 7.3) {INTEGRATION \& EVALUATION};
 \end{tikzpicture}%
 }
 \caption{The Systems Engineering Vee Model with Horizontal Traceability Links.}

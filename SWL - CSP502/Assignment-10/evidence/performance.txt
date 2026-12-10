@@ -1,0 +1,25 @@
+Part E - Performance and Disturbance Summary
+
+1. Batch Scaling (2 repetitions each, timed after parsing and before printing):
+
+small.log (980 valid events):
+- Sequential: rep1 = 0.000083 s, rep2 = 0.000085 s | avg = 0.000084 s
+  Speedup = 1.00x | Efficiency = 100.0% | Throughput = 11,666,667 events/s
+- Concurrent (workers=4): rep1 = 0.000234 s, rep2 = 0.000235 s | avg = 0.000235 s
+  Speedup = 0.36x | Efficiency = 9.0% | Throughput = 4,179,104 events/s
+
+large.log (9,800 valid events):
+- Sequential: rep1 = 0.000741 s, rep2 = 0.000970 s | avg = 0.000856 s
+  Speedup = 1.00x | Efficiency = 100.0% | Throughput = 11,455,289 events/s
+- Concurrent (workers=2): rep1 = 0.002210 s, rep2 = 0.001945 s | avg = 0.002078 s
+  Speedup = 0.41x | Efficiency = 20.6% | Throughput = 4,717,208 events/s
+- Concurrent (workers=4): rep1 = 0.002271 s, rep2 = 0.002378 s | avg = 0.002325 s
+  Speedup = 0.37x | Efficiency = 9.2% | Throughput = 4,215,960 events/s
+
+Note: Because fault-free events only increment in-memory maps without heavy CPU work, channel and mutex synchronization overhead exceeds the per-event work, making concurrent mode slower than sequential in this microbenchmark.
+
+2. Controlled Disturbances (small.log, workers=4):
+- Slow (-slow=true, 5ms on valid IDs divisible by 10):
+  Successful: 980 | Failed: 0 | Accounting: PASS | Time: 0.111775 s
+- Failure (-fault=true, fail valid IDs divisible by 17):
+  Successful: 923 | Failed: 57 | Accounting: PASS | Time: 0.000257 s

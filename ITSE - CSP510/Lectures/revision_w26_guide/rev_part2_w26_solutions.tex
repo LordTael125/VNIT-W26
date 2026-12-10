@@ -1,0 +1,370 @@
+% ==============================================================================
+% rev_part2_w26_solutions.tex - Part II: End-Sem W26 Model Answers \& Templates
+% ==============================================================================
+\chapter[Ch.~2: W26 Model Solutions \& Templates]{End-Sem W26 Model Solutions \& System-Agnostic Templates}
+\label{chap:w26_solutions}
+
+\begin{examtipbox}{End-Sem W26 Rules \& How Dr.~Mokhade Grades}
+\textbf{Exam Format:} 45 Marks $\cdot$ 3 Hours $\cdot$ Open-Book, Open-Notes, Open-Slides.\\
+\textbf{Golden Grading Rules (Printed on W26 Paper):}
+\begin{enumerate}[itemsep=1pt]
+    \item \textbf{State assumptions explicitly:} Always write 2--3 numbered assumptions before solving design/trade-off questions.
+    \item \textbf{Reasoning over definitions:} Never copy textbook definitions alone; connect the concept directly to the \textit{mechanism} in the given scenario.
+    \item \textbf{Situation-anchored justification:} Whenever choosing between alternatives, justify using the stated \textit{situation, constraints, and system purpose}.
+\end{enumerate}
+\end{examtipbox}
+
+% ==============================================================================
+\section{Q1 (8 Marks): Statement Analysis --- Concepts \& System Strategies}
+% ==============================================================================
+\textit{Prompt: Analyse any four of the following statements from a Systems Engineering perspective. For each: (1) Identify the principal systems concept involved; (2) Suggest one appropriate system-level strategy. (All five are solved below for complete coverage.)}
+
+\begin{templatebox}{Q1 --- Any ``Components Work Locally, System Fails'' Statement}
+\textbf{3-Step Answering Formula (2 Marks per sub-question):}
+\begin{enumerate}[itemsep=1pt]
+    \item \textbf{Principal Concept:} Name the exact SE failure mechanism (e.g., \textit{Interface Control Mismatch / Component Perfection Fallacy / Delayed Feedback Oscillation / Shared Bottleneck \& SPOF / End-to-End Integration \& Validation Gap}).
+    \item \textbf{Why Local Testing Misses It:} Write 1 sentence explaining how each component passes its own unit spec while failing at the boundary or under real timing/load.
+    \item \textbf{System-Level Strategy:} Propose one concrete architectural or governance fix (e.g., \textit{Formal ICDs + Contract Testing}, \textit{Delay-Compensating Control + Human-in-the-Loop Override}, \textit{Decoupled Auth/Redundancy}, or \textit{End-to-End Chaos/DR Drills}).
+\end{enumerate}
+\end{templatebox}
+
+\subsection{Model Solutions for Q1 (a)--(e)}
+
+\begin{answerbox}{Q1(a): Bank Mobile/Web Services vs.\ Legacy Transaction System}
+\textbf{1. Principal Systems Concept:} \textbf{Interface Mismatch \& Component Perfection Fallacy (Lack of Interface Control Documents).} Individual services satisfy their local unit specifications, yet emergent data corruption (incorrect balances, duplicate transactions) arises at subsystem boundaries due to mismatched data schemas, asynchronous update timing, and uncoordinated failure-handling/idempotency semantics.\\
+\textbf{2. System-Level Strategy:} Establish a formal, versioned \textbf{Interface Control Document (ICD)} and an \textbf{Anti-Corruption / API Mediation Layer} enforcing idempotency keys, canonical data schemas, and distributed saga/compensation protocols, verified via end-to-end integration and fault-injection testing before deployment.
+\end{answerbox}
+
+\begin{answerbox}{Q1(b): Data-Centre Cooling System Conflicting Control Responses}
+\textbf{1. Principal Systems Concept:} \textbf{Delayed Feedback Oscillation \& Multi-Agent Control Instability (Causal Loop Delay $/\!/$).} Even when sensors, software, chillers, and human operators function nominally, thermal and reporting delays cause actuators and operators to over-correct for stale states, creating conflicting control actions (hunting/oscillation).\\
+\textbf{2. System-Level Strategy:} Implement \textbf{Hierarchical Control Coordination with Delay-Aware State Estimation}: unify automated PID/MPC cooling loops and human operator dashboards onto a single authoritative state-of-record with explicit mode-locking (clear handoff rules between auto and manual override) and hysteresis deadbands.
+\end{answerbox}
+
+\begin{answerbox}{Q1(c): University Cloud Apps Bottlenecked by Legacy On-Premises Auth}
+\textbf{1. Principal Systems Concept:} \textbf{Shared Bottleneck, Tight Coupling \& Single Point of Failure (SPOF) / Limits to Growth.} Scaling cloud compute creates a false sense of capacity because all requests remain serially dependent on a non-scalable, single-instance legacy authentication server, capping overall system availability ($A_{\text{sys}} = \prod A_i$).\\
+\textbf{2. System-Level Strategy:} \textbf{Decouple and Federate Authentication}: introduce stateless token-based authentication (OAuth2/OIDC with short-lived JWTs), distributed edge token caching, and an active-active redundant identity provider so cloud apps degrade gracefully even if the legacy directory is temporarily unreachable.
+\end{answerbox}
+
+\begin{answerbox}{Q1(d): Campus Access Control Denying Legitimate Entry}
+\textbf{1. Principal Systems Concept:} \textbf{Socio-Technical Process Misalignment \& Uncoordinated State Synchronization.} Card readers operate correctly per local firmware, but end-to-end access fails because the student database (provisioning), electronic gates (enforcement), and manual authorization (exception handling) lack synchronized state updates and coherent process guards.\\
+\textbf{2. System-Level Strategy:} Define an \textbf{End-to-End Operational Process \& Exception-Handling Architecture}: synchronize database-to-gate caches via event-driven updates with local fallback allow-lists, and empower security staff with a logged, time-bounded manual override protocol backed by unified identity verification.
+\end{answerbox}
+
+\begin{answerbox}{Q1(e): Complete Backups Failing Service Restoration Within SLA}
+\textbf{1. Principal Systems Concept:} \textbf{Verification Without Operational Validation (Missing End-to-End Integration Recovery).} Backing up isolated files verifies component-level data capture, but fails to validate the whole-system restoration \textit{process}---which depends on boot ordering, configuration drift, external service dependencies, and human runbook execution under time pressure.\\
+\textbf{2. System-Level Strategy:} Institute \textbf{Periodic End-to-End Disaster Recovery (DR) Game-Days} in a production-mirror staging environment, measuring actual Recovery Time Objective (RTO) across infrastructure-as-code configs, external mocks, and human operator runbooks, and updating the \textbf{Updated Baseline} after every change.
+\end{answerbox}
+
+% ==============================================================================
+\section{Q2 (7 Marks): Feedback Loops, Emergence \& Leverage Points}
+% ==============================================================================
+\textit{Prompt: Central programming assessment platform; near deadlines students resubmit repeatedly; delayed results cause more resubmissions; institute adds execution servers, overloading shared DB/result service; average scores rise, yet code structure worsens and conceptual understanding drops; every component meets local specs.}
+
+\begin{templatebox}{Q2 --- Any ``Overloaded + Gamed Digital Platform'' Case}
+\textbf{Reusable 3-Part Structure (Works for Assessment, Triage, Ticketing, or Support Portals):}
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{Part (a) Purpose, Boundary \& Stakeholders:} State the \textit{true human purpose} (not just ``run jobs''). Draw a defensible boundary separating \textit{Inside} (platform, DB, queues, rules, user submission behavior) from \textit{Outside} (institutional calendar, internet, external IDEs). Contrast \textit{Quantitative/Efficiency Stakeholder} (admin/students) vs.\ \textit{Qualitative/Outcome Stakeholder} (instructors/doctors/auditors).
+    \item \textbf{Part (b) Causal Loop + Emergence + Incomplete Fix + Leverage:} Draw 1 Reinforcing loop ($R$: delay $\to$ anxiety $\to$ retries $\to$ DB load $\to$ more delay) and 1 goal-eroding/gaming loop ($R_2$: test-only feedback $\to$ trial-and-error $\to$ higher scores $\to$ lower conceptual learning). Identify the \textit{emergent outcome} (Goodhart's Law / gaming + systemic congestion). Explain why scaling one node fails (\textit{bottleneck shifts downstream to shared DB}). Pick a \textbf{Meadows Level 5/6/8 leverage point} (rules/rate-limits/feedback redesign).
+    \item \textbf{Part (c) Operational Arrangement:} Specify \textbf{2 concrete actions}, \textbf{2 measurable indicators} (one throughput/health, one outcome quality), and \textbf{1 closed-loop adaptation rule} linking indicator thresholds to operational changes.
+\end{itemize}
+\end{templatebox}
+
+\subsection{Model Solution for Q2 (a)--(c)}
+
+\subsubsection*{(a) Purpose, Defensible Boundary, and Divergent Stakeholder Perspectives [3 Marks]}
+\begin{answerbox}{Q2(a): Purpose, Boundary \& Stakeholders}
+\textbf{Assumptions:} (1) Course deadlines are fixed at semester start; (2) Platform is the sole official grading channel.\\
+\textbf{System Purpose:} To evaluate student programming competence accurately and provide timely, constructive pedagogical feedback that fosters genuine algorithmic understanding and clean software engineering habits.\\
+\textbf{Defensible System Boundary:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Inside the Boundary:} Submission portal, job queue, execution servers, shared submission database, result service, automated test suites, rate-limiting/feedback rules, and student-platform interaction dynamics.
+    \item \textit{Outside the Boundary (Environment):} University academic calendar, campus Wi-Fi/ISP, students' personal laptops/IDEs, and external online coding resources.
+\end{itemize}
+\textbf{Two Divergent Stakeholder Perspectives:}
+\begin{enumerate}[itemsep=1pt]
+    \item \textbf{Students / Platform Administrators (Throughput \& Score View):} Interpret rising average test scores and 100\% execution server uptime as \textit{system success} (``students are passing more test cases'').
+    \item \textbf{Course Instructors (Pedagogical Quality View):} Interpret deteriorating code structure, blind test-case overfitting, and weak conceptual mastery as \textit{system failure} (Goodhart's Law: the metric replaced the goal).
+\end{enumerate}
+\end{answerbox}
+
+\subsubsection*{(b) Causal Loop, Emergent Outcome, Incomplete Fix \& Leverage Point [2 Marks]}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.6cm and 2.2cm,
+    var/.style={rectangle, draw=sePrimary, fill=seLightGray, rounded corners, thick, align=center, font=\footnotesize\sffamily, inner sep=4pt},
+    poslink/.style={-{Stealth[scale=1.1]}, thick, color=seSecondary},
+    neglink/.style={-{Stealth[scale=1.1]}, thick, color=seAccent, dashed}
+]
+    \node[var] (load) {Shared DB \&\\Result Load};
+    \node[var, right=of load] (delay) {Feedback\\Delay};
+    \node[var, right=of delay] (resub) {Duplicate\\Resubmissions};
+    \node[var, below=1.5cm of delay] (fit) {Test-Case Overfitting\\(Trial-and-Error)};
+    \node[var, left=of fit] (score) {Average\\Scores};
+    \node[var, right=of fit] (learn) {Conceptual\\Understanding};
+
+    \draw[poslink] (load) -- (delay) node[midway, above, font=\scriptsize\bfseries] {$(+)$};
+    \draw[poslink] (delay) to[bend left=18] node[midway, above, font=\scriptsize\bfseries] {$(+) \; //$} (resub);
+    \draw[poslink] (resub) to[bend left=20] node[midway, below, fill=white, inner sep=1pt, font=\scriptsize\bfseries] {$(+)$} (load);
+    \node[above=0.45cm of delay, font=\footnotesize\bfseries\color{seAccent}] {$R_1$: Retry Storm};
+
+    \draw[poslink] (resub) -- (fit) node[midway, above left, font=\scriptsize\bfseries] {$(+)$};
+    \draw[poslink] (fit) -- (score) node[midway, above, font=\scriptsize\bfseries] {$(+)$};
+    \draw[neglink] (fit) -- (learn) node[midway, above, font=\scriptsize\bfseries] {$(-)$};
+    \node[below=0.25cm of fit, font=\footnotesize\bfseries\color{sePurple}] {$R_2$: Gaming / Eroding Quality};
+\end{tikzpicture}%
+}
+\caption{Q2(b) Causal Loop Diagram showing Retry Storm ($R_1$) and Test-Case Overfitting ($R_2$).}
+\label{fig:q2_cld}
+\end{figure}
+
+\begin{answerbox}{Q2(b): Causal Explanation, Emergence \& Leverage Point}
+\textbf{Causal Feedback Loops (Figure~\ref{fig:q2_cld}):}
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{Reinforcing Loop $R_1$ (Congestion Retry Storm):} Higher DB/Result Load $\xrightarrow{(+)}$ Feedback Delay $\xrightarrow{(+)}$ Student Uncertainty/Anxiety $\xrightarrow{(+)}$ Duplicate Resubmissions $\xrightarrow{(+)}$ Higher Shared DB Load.
+    \item \textbf{Behavioral Side-Loop $R_2$ (Test-Case Overfitting):} Rapid, pass/fail-only test feedback incentivizes trial-and-error tweaking $\xrightarrow{(+)}$ higher average scores, but $\xrightarrow{(-)}$ reduced conceptual understanding and poorer code structure.
+\end{itemize}
+\textbf{Emergent Outcome:} \textit{Systemic Congestion coupled with Pedagogical Hollowing (Goodhart's Law)}---scores rise while actual learning falls, an outcome no single server or database causes alone.\\
+\textbf{Why Adding Execution Servers is Incomplete:} It optimizes an isolated stage (execution), shifting the bottleneck downstream to the \textbf{shared submission database and result service} (Theory of Constraints / Limits to Growth) while leaving the behavioral incentive to spam submissions untouched.\\
+\textbf{Proposed Leverage Point (Meadows Level 5/6 --- Rules \& Information Flows):} Restructure submission rules and feedback granularity: decouple public sanity checks from hidden evaluation tests, enforce token-bucket submission cooldowns, and expose structural code-quality feedback.
+\end{answerbox}
+
+\subsubsection*{(c) Operational Arrangement: Actions, Indicators \& Feedback Rule [2 Marks]}
+\begin{answerbox}{Q2(c): Operationalizing the Leverage Point}
+\textbf{Two Implementable Actions:}
+\begin{enumerate}[itemsep=1pt]
+    \item \textit{Idempotent Queuing + Rate-Limited Public/Private Split:} Allow only one active pending submission per student (rejecting/coalescing duplicates), run lightweight local/public sanity checks before queueing, and reserve full hidden-suite grading for bounded tokens (e.g., max 5 graded runs/day) plus final deadline snapshots.
+    \item \textit{Mandatory Static-Analysis \& Design-Rubric Gate:} Integrate automated linter/complexity checks (cyclomatic complexity, modularity) into feedback so poor code structure cannot earn full marks via test-case gaming.
+\end{enumerate}
+\textbf{Two Monitored Indicators:}
+\begin{enumerate}[itemsep=1pt]
+    \item \textit{P95 Queue-to-Result Latency \& DB Write IOPS} (measures infrastructure congestion health).
+    \item \textit{Hidden-Test vs.\ Public-Test Pass Divergence \& Code Modularity Score} (measures genuine learning vs.\ overfitting).
+\end{enumerate}
+\textbf{How Feedback Influences Subsequent Operation:} If P95 latency exceeds 15 s or DB IOPS hits 75\%, the scheduler automatically widens cooldown intervals and defers non-urgent full-suite runs; if hidden-vs-public pass divergence exceeds 20\%, instructors adjust next-week lab rubrics to require written design/invariant explanations.
+\end{answerbox}
+
+% ==============================================================================
+\section{Q3 (20 Marks): VNIT AI Water-Management System (Life-Cycle \& Trade-Offs)}
+% ==============================================================================
+\textit{Prompt: 10-year AI water-management system across VNIT academic buildings, hostels, and quarters; reduce leakage/energy/wastage; survive power/network/software failures; address e-waste disposal. Compare Alternative A (Vendor-Managed Cloud: Rs.~35L capex, Rs.~9L/yr opex, proprietary, 6-yr replacement) vs.\ Alternative B (Modular Edge-and-Cloud: Rs.~50L capex, Rs.~5L/yr opex, open interfaces, 10-yr modular life, in-house expertise).}
+
+\begin{templatebox}{Q3 --- Any 20-Mark ``Proprietary Cloud vs.\ Open Modular Edge'' 10-Year Case}
+\textbf{Master Checklist for All 6 Sub-Questions (a)--(f):}
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{(a) Elements \& Uncertainties:} Group elements into \textit{Physical/Edge} (sensors, actuators, local controllers, power backup) and \textit{Information/AI} (telemetry bus, digital twin/DB, AI inference, dashboards). List 3--4 lifecycle uncertainties (demand growth, sensor drift, vendor exit, cyber/policy shifts) and tie each to an initial architectural requirement (modularity, headroom, open APIs).
+    \item \textbf{(b) Purchasing $\neq$ Realization:} Invoke the \textbf{Four Concurrent Life Cycles} (Product, Production/Install, Support/Maintenance, Disposal) + \textbf{Operational Validation} + \textbf{Organizational Readiness} (training, SOPs, spares).
+    \item \textbf{(c) 5 Life-Cycle Stages:} Pick 5 ISO 15288 stages (Concept, Design, Deployment, Operation/Support, Renewal/Retirement). For each, state \textit{1 concrete decision} + \textit{how it constrains/influences downstream subsystems}.
+    \item \textbf{(d) DDP / DIP / TPM + LCC Trade-Off:} Build a clean comparison table separating \textbf{DIPs} (uncontrollable), \textbf{DDPs} (architectural choices), \textbf{TPMs} (measurable metrics), and \textbf{Design Criteria}. Compute \textbf{10-Year LCC} (undiscounted + note discounting) to prove why higher CapEx + lower OpEx + zero 6-yr rip-and-replace wins!
+    \item \textbf{(e) Modelling \& Validation:} Propose a \textbf{Hybrid Model} (e.g., Stock-and-Flow / Hydraulic Network + Discrete-Event Failure Sim + AI Drift Sim) and validate via \textit{Historical Replay, Shadow-Mode Parallel Run, and Fault-Injection Drills}.
+    \item \textbf{(f) Year-4 Failures \& Preventive Decisions:} Map each Year-4 failure to (i) \textit{Immediate Life-Cycle Response} and (ii) \textit{What Conceptual/PDR Decision (Baselines/ICDs/Multi-Speed AI) Would Have Prevented It}.
+\end{itemize}
+\end{templatebox}
+
+\subsection{Model Solutions for Q3 (a)--(f)}
+
+\subsubsection*{(a) Technical \& Information Elements, Purposes, Uncertainties \& Design Impact [3 Marks]}
+\textbf{Assumptions:} (1) Campus spans heterogeneous legacy and new plumbing across hostels, labs, and quarters; (2) Campus power outages and Wi-Fi/WAN drops occur periodically.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{2.7cm}p{3.2cm}p{4.0cm}X}
+\toprule
+\textbf{Element Category} & \textbf{Core Purpose} & \textbf{10-Year Uncertainty} & \textbf{Initial Design Impact} \\
+\midrule
+\textbf{Field Sensors \& Smart Meters} (flow, pressure, level, quality) & Capture real-time hydraulic state across zones and detect leaks. & Sensor fouling, calibration drift, hardware obsolescence & standardized mounting, hot-swappable industrial interfaces (Modbus/RS-485/LoRaWAN). \\
+\textbf{Actuators \& Motorized Valves} (with manual bypass) & Isolate bursts, balance zone pressure, schedule pumping. & Power/network loss & fail-safe spring/last-state valves + physical manual bypass. \\
+\textbf{Local Edge Gateways \& UPS} & Execute deterministic local control rules during WAN outages. & Intermittent grid power & battery-backed edge nodes with store-and-forward buffering. \\
+\textbf{Data Platform \& Time-Series DB} & Ingest, clean, store, and serve historical/real-time telemetry. & Campus expansion (new hostels) & open schema, scalable storage, 30\% compute/IO headroom. \\
+\textbf{AI / Analytics Engine} (leak, demand, pump opt.) & Predict demand spikes, detect anomalies, optimize pump schedules. & Concept drift (new semester schedules, climate) & containerized, swappable model pipelines. \\
+\textbf{Operator UI, Alerts \& E-Waste Trackers} & Enable estate staff oversight, overrides, and end-of-life tracking. & Staff turnover & role-based dashboards, auditable manual override logs. \\
+\bottomrule
+\end{tabularx}
+\caption{Q3(a) Technical \& Information-Processing Elements and Design-for-Uncertainty Mapping.}
+\label{tab:q3a_elements}
+\end{table}
+
+\subsubsection*{(b) Why Purchasing \& Installing $\neq$ Successful System Realization [3 Marks]}
+\begin{answerbox}{Q3(b): Procurement vs.\ Systems Realization}
+Purchasing and installing hardware/software only satisfies the \textit{Product Acquisition} step---it does \textbf{not} realize an operational water-management system for four systems-engineering reasons:
+\begin{enumerate}[itemsep=1pt]
+    \item \textbf{Four Concurrent Life Cycles:} Successful realization requires concurrently engineering \textit{Installation/Integration} (civil retrofits on legacy pipes), \textit{Maintenance \& Support} (spare sensors, calibration SOPs, estate technician training), and \textit{Disposal} (battery/PCB e-waste recycling).
+    \item \textbf{Operational Validation Gap:} Purchased components may pass factory verification, yet fail \textit{operational validation} under VNIT's actual water turbidity, pressure surges, and power outages.
+    \item \textbf{Socio-Technical Alignment:} Without estate plumbers trained to trust alerts and execute manual overrides, operators bypass the system, rendering the AI useless.
+    \item \textbf{Multi-Speed Life-Cycle Coupling:} Electronic sensors and AI models age in 2--5 years while pipes last 30+ years; without governance, the system degrades silently by Year 3.
+\end{enumerate}
+\end{answerbox}
+
+\subsubsection*{(c) Five Life-Cycle Stages: Key Decisions \& Cross-Subsystem Interactions [3 Marks]}
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{3.1cm}p{4.3cm}X}
+\toprule
+\textbf{Life-Cycle Stage} & \textbf{Key Engineering Decision} & \textbf{Cross-Subsystem \& Activity Interaction} \\
+\midrule
+\textbf{1. Concept \& Need} & Mandate open ICDs, local edge fallback, and 10-yr LCC target. & Constrains procurement (rules out lock-in), shapes maintenance skills, and sets Type A Functional Baseline. \\
+\textbf{2. Design \& Dev.} & Partition into modular edge control vs.\ cloud AI analytics. & Edge autonomy enables safe operation during WAN loss; open APIs allow independent AI model swapping without rewiring sensors. \\
+\textbf{3. Realization \& Deploy} & Phased zone-by-zone rollout with parallel shadow-mode testing. & Validates hydraulic accuracy against manual meter readings before automated valves gain actuation authority. \\
+\textbf{4. Operation \& Support} & Institute quarterly sensor calibration \& AI drift monitoring SOPs. & Keeps physical telemetry accurate, preventing false leak alarms and preserving operator trust and pump longevity. \\
+\textbf{5. Renewal \& Retire} & Modularly swap degraded sensors/AI weights; recycle e-waste via certified vendors. & Extends pipe/infrastructure life to 10+ years without full rip-and-replace; satisfies environmental disposal mandates. \\
+\bottomrule
+\end{tabularx}
+\caption{Q3(c) Life-Cycle Stages, Decisions, and Cross-Subsystem Interactions.}
+\label{tab:q3c_stages}
+\end{table}
+
+\FloatBarrier
+\subsubsection*{(d) DDP, DIP, TPM \& LCC Comparison: Alternative A vs.\ Alternative B [4 Marks]}
+\textbf{Design Independent Parameters (DIPs --- Exogenous):} Campus population/semester demand swings, Nagpur ambient heat/monsoon, municipal supply schedules, electricity tariffs, and e-waste regulations.\\
+\textbf{Design Criteria:} Minimize 10-Year Total Life Cycle Cost (LCC), maximize Operational Availability ($A_o$) during outages, ensure 10-year evolvability, and avoid vendor lock-in.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{3.2cm}p{5.4cm}X}
+\toprule
+\textbf{Dimension} & \textbf{Alternative A (Vendor-Managed Cloud)} & \textbf{Alternative B (Modular Edge-and-Cloud)} \\
+\midrule
+\textbf{Key DDPs} (Choices) & Proprietary APIs/AI; cloud-only control; basic manual override; outsourced ops. & Open ICDs/APIs; local edge controllers + manual override; modular AI; in-house team. \\
+\textbf{Key TPMs} (Metrics) & High WAN dependency; 6-yr asset life; slow vendor-gated change MTTR. & High offline $A_o$; 10-yr modular life; fast independent AI/sensor swap time. \\
+\textbf{10-Yr Undiscounted LCC} & CapEx: Rs.~35L + OpEx ($9\text{L} \times 10 = 90\text{L}$) + Yr-6 Replacement ($\approx \text{Rs.~35L}$) = \textbf{Rs.~160 Lakh}. & CapEx: Rs.~50L + OpEx ($5\text{L} \times 10 = 50\text{L}$) + Modular Upgrades ($\approx \text{Rs.~10L}$) = \textbf{Rs.~110 Lakh}. \\
+\textbf{Verdict} & \textbf{Rejected:} Lower Year-0 price is an LCC Iceberg trap; fails 10-yr lifespan \& outage resilience. & \textbf{Selected:} Saves $\approx \text{Rs.~50L}$ over 10 yrs, survives network loss, and eliminates vendor lock-in. \\
+\bottomrule
+\end{tabularx}
+\caption{Q3(d) DDP/DIP/TPM and 10-Year LCC Trade-Off Comparison.}
+\label{tab:q3d_tradeoff}
+\end{table}
+
+\begin{examtipbox}{Discounted NPV LCC \& RAMS Numerical Check (If Exam Gives Discount Rate $r$)}
+Suppose the exam specifies an institutional discount rate $r = 8\%$ per year. Using the annuity factor $\text{PVIFA}(8\%, 10) = \sum_{t=1}^{10} \frac{1}{(1.08)^t} \approx 6.710$ and $\frac{1}{(1.08)^6} \approx 0.630$:
+\begin{align*}
+    \LCC_{A,\text{NPV}} &= 35 + 9(6.710) + 35(0.630) = 35 + 60.39 + 22.05 = \mathbf{\text{Rs.~117.44 Lakh}} \\
+    \LCC_{B,\text{NPV}} &= 50 + 5(6.710) + 10(0.630) = 50 + 33.55 + 6.30 = \mathbf{\text{Rs.~89.85 Lakh}}
+\end{align*}
+Even after discounting, Alternative~B saves $\approx \mathbf{\text{Rs.~27.6 Lakh}}$ in present value! Similarly, if Alternative~A has $\MTBF = 720\text{ hr}$ and vendor-gated $\MDT = 24\text{ hr}$, $A_o = \frac{720}{744} = 96.77\%$; whereas Alternative~B with local edge failover ($\MDT = 1\text{ hr}$) achieves $A_o = \frac{720}{721} = \mathbf{99.86\%}$.
+\end{examtipbox}
+
+\subsubsection*{(e) Life-Cycle Engineering Model: Approach, Justification \& Validation [4 Marks]}
+\begin{answerbox}{Q3(e): Hybrid Modelling \& Validation Strategy}
+\textbf{Proposed Modelling Approach --- Hybrid Multi-Layer Digital Twin:}
+\begin{enumerate}[itemsep=1pt]
+    \item \textit{Physical Hydraulic Layer (Stock-and-Flow / EPANET-style):} Models reservoirs, hostel tanks (stocks), pump/leak rates (flows), and pressure constraints.
+    \item \textit{Cyber-Control Layer (State-Space / Discrete-Event):} Models edge controller states (\texttt{Normal}, \texttt{Offline-Edge}, \texttt{Manual-Override}, \texttt{Fault}), sensor noise, and packet delays.
+    \item \textit{Life-Cycle Economic Layer (LCC \& Degradation):} Models sensor MTBF, AI accuracy decay over time, and 10-year discounted cash flows.
+\end{enumerate}
+\textbf{Justification:} A single-paradigm model cannot capture continuous water physics, discrete network/power failures, and 10-year economic/AI drift simultaneously.\\
+\textbf{Validation Protocol:} (1) \textit{Historical Calibration:} Replay 12 months of campus water/electricity logs to verify baseline flow accuracy; (2) \textit{Shadow-Mode Parallel Run:} Run the model alongside live estate operations for 4--6 weeks without valve actuation to validate leak alerts against physical inspections; (3) \textit{Fault-Injection Stress Tests:} Simulate power blackouts, WAN cuts, and sensor dropouts to confirm graceful degradation to edge/manual modes.
+\end{answerbox}
+
+\subsubsection*{(f) Year-4 Degradation Analysis, Responses \& Preventive Early Decisions [3 Marks]}
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{3.0cm}p{4.8cm}X}
+\toprule
+\textbf{Year-4 Problem} & \textbf{Immediate Life-Cycle Response} & \textbf{Preventive Early Decision (Concept/PDR)} \\
+\midrule
+\textbf{Unreliable Sensors} & Execute root-cause audit; swap faulty units using hot-swappable spares; recalibrate. & Specify industrial-grade IP68 sensors, dual-sensor voting on critical mains, and calibration ports in Product Baseline. \\
+\textbf{Changed Water Demand} & Re-cluster demand profiles; update edge valve schedules \& tank buffer thresholds. & Design 25--30\% hydraulic/compute headroom and configurable schedule parameters (DIP sensitivity analysis). \\
+\textbf{Reduced AI Accuracy} & Roll back to deterministic edge rules; retrain/swap AI model using fresh labeled data. & Enforce modular AI wrapper contracts (open ICDs) and continuous drift-monitoring pipelines from Day 1. \\
+\textbf{Vendor Discontinuation} & Invoke escrow/open-API specs to onboard a third-party vendor or in-house maintenance. & Reject proprietary lock-in (Alt A) at Concept Review; mandate open standards, source/model escrow, and in-house skills. \\
+\textbf{Inadequate Validation Data} & Deploy temporary portable clamp-on ultrasonic meters to establish ground-truth logs. & Build automated ground-truth logging \& shadow-mode validation acceptance gates into the Deployment Baseline. \\
+\bottomrule
+\end{tabularx}
+\caption{Q3(f) Year-4 Failure Diagnosis, Responses, and Preventive Early Decisions.}
+\label{tab:q3f_year4}
+\end{table}
+
+% ==============================================================================
+\section{Q4 (5 Marks): Hospital Outpatient Bottleneck \& AI Registration}
+% ==============================================================================
+\textit{Prompt: 180 patients/hr arrive, 4 registration counters process 100/hr; lab/pharmacy use separate IDs; paper clinical notes; some patients lack smartphones. Management proposes a mobile app.}
+
+\begin{templatebox}{Q4 --- Any ``Queue Bottleneck + Fragmented Data + AI Automation'' Case}
+\textbf{2-Part Answering Formula:}
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{(a) Diagnose + Justify + Evaluate:} Identify the \textbf{Stock-and-Flow Queue Instability} ($\text{Inflow} > \text{Outflow} \implies$ unbounded queue growth) AND the \textbf{Structural Root Causes} (fragmented identifiers, paper handoffs, digital divide). Explain why a mobile app is a \textit{symptomatic fix (Shifting the Burden)} that excludes non-smartphone users and merely pushes the queue downstream to lab/pharmacy! Recommend an \textit{end-to-end unified ID + hybrid assisted registration + triage}.
+    \item \textbf{(b) AI Replacement Impact:} Structure into (1) \textit{Service Improvements} (throughput, touchless speed), (2) \textit{New System-Level Problems} (SPOF during outage, biometric/OCR edge-case failures, privacy/cyber risk, shifting bottleneck to doctors/labs), and (3) \textit{Stakeholder Impacts} (elderly/non-tech patients, displaced clerks, clinicians, IT).
+\end{itemize}
+\end{templatebox}
+
+\subsection{Model Solution for Q4 (a)--(b)}
+
+\begin{answerbox}{Q4(a): Root-Cause Diagnosis \& Holistic Intervention [2.5 Marks]}
+\textbf{Diagnosis:} The system suffers from both a \textbf{capacity deficit} (Inflow $180/\text{hr} >$ Outflow $100/\text{hr}$, causing queue growth of $+80\text{ patients/hr}$) and \textbf{structural fragmentation} (separate Lab/Pharmacy patient IDs, paper clinical notes, and varying patient digital literacy).\\
+\textbf{Why Management's Mobile App Fails:} Speeding up registration via a smartphone app alone is a \textit{local optimization}: (1) it excludes elderly/low-income patients without smartphones (equity failure), and (2) it merely shifts the congestion bottleneck downstream to paper-based clinical consultations, labs, and pharmacy queues where separate IDs still force manual re-entry.\\
+\textbf{Justified Intervention:} Implement a \textbf{Unified Master Patient Index (UMPI) + Shared EHR} paired with \textbf{Hybrid Multi-Channel Registration} (mobile pre-registration + assisted self-service kiosks + human-staffed express counters for complex/non-smartphone cases). This improves \textit{end-to-end hospital service} by eliminating duplicate ID lookups across labs/pharmacy and reducing total patient visit time, not just counter wait time.
+\end{answerbox}
+
+\begin{answerbox}{Q4(b): Replacing All Counters with AI Touchless Registration [2.5 Marks]}
+\textbf{1. Potential Service Improvements:} Faster check-in throughput ($\ge 180/\text{hr}$), reduced infection transmission (touchless biometrics/vision), automated pre-triage routing, and lower routine clerical load.\\
+\textbf{2. New System-Level Problems:} (a) \textit{Single Point of Failure:} A network, power, or AI server outage halts 100\% of hospital intake if all human counters are removed; (b) \textit{Edge-Case \& Algorithmic Exclusion:} Facial/voice recognition errors on masked, injured, or distressed patients; (c) \textit{Downstream Bottleneck Amplification:} Dumping 180 patients/hr into unchanged lab/doctor capacity worsens waiting room crowding; (d) \textit{Data Privacy \& Security Risk:} Centralized biometric storage creates high-stakes breach liability.\\
+\textbf{3. Stakeholder Impacts:} \textit{Elderly/non-tech patients} face anxiety and exclusion without human helpers; \textit{registration clerks} face displacement unless reskilled into ``patient navigators'' for exceptions; \textit{clinicians} receive faster intake but risk corrupted records if AI misidentifies patients.
+\end{answerbox}
+
+% ==============================================================================
+\section{Q5 (5 Marks): Smart Campus Shared Governance System}
+% ==============================================================================
+\textit{Prompt: Imagine a smart campus where students share responsibility with administration for academics, extracurriculars, and mental and physical well-being. Develop and analyse a technology-enabled system for its governance.}
+
+\begin{templatebox}{Q5 --- Any ``Socio-Technical Co-Governance System'' Design}
+\textbf{5-Point Design \& Analysis Checklist (5 Marks):}
+\begin{enumerate}[itemsep=1pt]
+    \item \textbf{Purpose \& CATWOE Framing:} Define shared purpose + Customers/Actors (students, admin, counselors) + Transformation + Owner + Constraints (privacy, coercion risk).
+    \item \textbf{Layered Architecture:} (i) Sensing/Input (opt-in well-being, academic/club telemetry), (ii) Shared Governance Rules (smart/transparent decision workflows, quorum, escalation), (iii) Execution \& Feedback Dashboards.
+    \item \textbf{Dialectic Balance:} Explicitly resolve \textit{Data Visibility for Support} vs.\ \textit{Student Privacy \& Agency} (e.g., anonymized aggregate trends for admin; opt-in peer/counselor routing for individuals).
+    \item \textbf{Feedback \& Failure Modes:} Identify 1 healthy balancing loop (early burnout detection $\to$ deadline/workload relief) and 1 risk (surveillance distrust $\to$ fake self-reporting $\to$ blind governance).
+    \item \textbf{V\&V / Evolution:} Validate via pilot hostel/department trials and quarterly student-admin governance audits.
+\end{enumerate}
+\end{templatebox}
+
+\begin{answerbox}{Q5: Socio-Technical Smart Campus Co-Governance System}
+\textbf{Assumptions:} (1) Participation in personal well-being tracking is strictly opt-in; (2) Joint student--administration councils hold formal decision-making authority.\\
+\textbf{1. System Purpose \& Stakeholder Framing (SSM/CATWOE):} To co-govern academic workload, extracurricular resources, and student well-being transparently, balancing institutional accountability with student autonomy and psychological safety.\\
+\textbf{2. Technology-Enabled Architecture:}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Federated Portal \& Anonymous Pulse Layer:} Aggregates course assignment deadlines (academic load), club/facility utilization (extracurriculars), and opt-in well-being check-ins/counseling queue demand.
+    \item \textit{Privacy-Preserving Analytics Engine:} Exposes \textbf{anonymized cohort heatmaps} (e.g., ``3rd-year CS has 4 overlapping deadlines + rising stress index'') to joint committees, while keeping individual health records encrypted and accessible only to certified counselors upon student consent.
+    \item \textit{Co-Governance Workflow \& Escalation Engine:} Enables joint student--faculty boards to propose, vote on, and audit interventions (e.g., staggered exam schedules, mental-health days, club budget reallocation) with transparent SLA tracking.
+\end{itemize}
+\textbf{3. System-Level Analysis (Feedback, Risks \& Resilience):}
+\begin{itemize}[itemsep=1pt]
+    \item \textit{Healthy Balancing Loop:} Rising cohort academic/stress load $\to$ joint committee triggers deadline staggering $\to$ reduced burnout.
+    \item \textit{Emergent Risk (Surveillance Backfire):} If students suspect well-being data affects grades or placements, they will game or boycott inputs, blinding the system. \textit{Mitigation:} Cryptographic anonymization, open-source audit logs, and strict legal data-use firewalls.
+    \item \textit{Validation:} Pilot across one academic department for one semester, measuring both \textit{counseling access latency} and \textit{student trust survey scores}.
+\end{itemize}
+\end{answerbox}
+
+% ==============================================================================
+\section{System-Swap Playbook: Adapting W26 Templates to Any New System}
+% ==============================================================================
+If the exam keeps the \textit{exact Systems Engineering question structure} from W26 but replaces the domain (e.g., Water Management $\to$ Smart Grid, Hospital $\to$ Exam Cell, Coding Platform $\to$ Ride-Hailing), use Table~\ref{tab:system_swap_matrix} to swap the domain vocabulary in seconds while keeping the high-scoring SE logic intact.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{2.4cm}p{3.6cm}p{3.6cm}X}
+\toprule
+\textbf{W26 Question} & \textbf{If Swapped to: Smart Power Grid} & \textbf{If Swapped to: Hospital / ICU} & \textbf{If Swapped to: Metro / Transit} \\
+\midrule
+\textbf{Q2: Platform Loop} & Smart meter portal: delayed tariff alerts $\to$ peak spikes $\to$ grid overload. & ER triage app: premature fast-track $\to$ missed sepsis $\to$ readmissions. & Bus tracker: stale ETA $\to$ crowd bunching $\to$ slower boarding $\to$ worse delay. \\
+\textbf{Q3(a): Physical + Info} & PV inverters, BMS, relays + Edge EMS, ToU forecaster. & Vital monitors, infusion pumps + HL7/FHIR bus, early-warning AI. & Axle counters, CBTC signals, AFC gates + Edge timetable \& crowd AI. \\
+\textbf{Q3(d): DIPs} & Solar weather, grid outages, utility tariff laws. & Patient arrival surges, disease mix, HIPAA/privacy laws. & Monsoon flooding, festival crowds, safety regulations. \\
+\textbf{Q3(d): DDPs} & Open OCPP/Modbus, local islanding, battery rack size. & Open FHIR APIs, bedside edge alarms, nurse override. & Open CBTC/ABT APIs, local station fallback, spare fleet. \\
+\textbf{Q3(f): Yr-4 Drift} & CT sensor drift, EV surge, inverter vendor exit. & SpO$_2$ calibration drift, new flu strain, EHR vendor exit. & Track sensor wear, ridership shift, ticketing vendor exit. \\
+\textbf{Q4: Bottleneck + AI} & Billing desk bottleneck $\to$ AI meter-fining excludes elderly. & Lab/pharmacy IDs $\to$ AI touchless intake creates SPOF. & Ticket counter queue $\to$ AI facial gates fail on crowds/masks. \\
+\textbf{Q5: Co-Governance} & Prosumer neighbours + utility sharing microgrid load. & Patient advocacy + doctors co-governing ward care. & Commuters + transit authority co-governing last-mile safety. \\
+\bottomrule
+\end{tabularx}
+\caption{1-to-1 System-Swap Matrix for Rapidly Adapting W26 Answers to Any Domain.}
+\label{tab:system_swap_matrix}
+\end{table}

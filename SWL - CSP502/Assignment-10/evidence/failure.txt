@@ -1,0 +1,14 @@
+Mode: conc (workers=4)
+Total: 1000
+Malformed: 20
+Valid: 980
+Successful: 923
+Failed: 57
+LoginCount: 314
+FailedLoginCounts: map[10.10.1.1:76 10.10.1.10:32 10.10.1.2:31 10.10.1.3:31 10.10.1.4:32 10.10.1.5:31 10.10.1.6:31 10.10.1.7:32 10.10.1.8:31 10.10.1.9:31]
+FlaggedIPs (>=5): [10.10.1.1 10.10.1.10 10.10.1.2 10.10.1.3 10.10.1.4 10.10.1.5 10.10.1.6 10.10.1.7 10.10.1.8 10.10.1.9]
+MostAccessedResources (63): [file3.txt file4.txt file5.txt]
+DuplicateTerminalIDs: 0
+MissingIDs: 0
+Accounting: PASS
+ExecutionTime: 0.000257 s

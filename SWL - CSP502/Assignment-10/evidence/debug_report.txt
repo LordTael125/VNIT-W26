@@ -1,0 +1,20 @@
+Part C - Evidence-Based Debugging Report
+
+1. Symptom:
+Running ./worker_stats without AddressSanitizer exits with code 0 and prints counts for workers 0..3 without crashing, hiding a memory corruption bug. Under AddressSanitizer (worker_asan), execution aborts with a stack-buffer-overflow error.
+
+2. Failure Location:
+debug/worker_stats.c, line 4 in updateStats() (called from main() at line 11).
+
+3. Root Cause:
+The stats array has size 4 (valid indices 0 to 3). The workers array contains value 4 at index 4 (workers[4] = 4). updateStats() performs stats[workerID]++ without bounds checking, writing 4 bytes past the end of stats on the stack.
+
+4. Runtime Evidence:
+- GDB: Breakpoint in updateStats showed workerID = 4 when called from main() loop index i = 4, which is outside valid range [0, 3]. (Saved in evidence/gdb_evidence.txt)
+- AddressSanitizer: Reported "ERROR: AddressSanitizer: stack-buffer-overflow ... READ of size 4 ... [32, 48) 'stats' <== Memory access at offset 48 overflows this variable". (Saved in evidence/asan_before.txt)
+
+5. Correction:
+In debug/worker_stats_fixed.c, updateStats() now takes the array size and a pointer to a rejected counter. Any workerID < 0 or workerID >= size is rejected and counted separately without touching stats[].
+
+6. Verification:
+Compiled worker_stats_fixed.c with -fsanitize=address and ran it. Zero ASan errors occurred, valid counts were preserved (Worker 0: 1, Worker 1: 2, Worker 2: 1, Worker 3: 1), and Rejected updates: 1 was reported. (Saved in evidence/asan_after.txt)

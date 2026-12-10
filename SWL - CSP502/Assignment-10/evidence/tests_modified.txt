@@ -1,0 +1,14 @@
+=== RUN   TestConcurrentFailedLoginAggregation
+--- PASS: TestConcurrentFailedLoginAggregation (0.00s)
+=== RUN   TestAccountingAndUniqueOutcomesUnderFaults
+--- PASS: TestAccountingAndUniqueOutcomesUnderFaults (0.00s)
+PASS
+ok  	labexam	0.003s
+=== RUN   TestConcurrentFailedLoginAggregation
+--- PASS: TestConcurrentFailedLoginAggregation (0.00s)
+=== RUN   TestPriorityDispatchThreeHighThenOneNormal
+--- PASS: TestPriorityDispatchThreeHighThenOneNormal (0.00s)
+=== RUN   TestAccountingAndHighPriorityRetryUnderFaults
+--- PASS: TestAccountingAndHighPriorityRetryUnderFaults (0.00s)
+PASS
+ok  	labexam/modified	0.002s
