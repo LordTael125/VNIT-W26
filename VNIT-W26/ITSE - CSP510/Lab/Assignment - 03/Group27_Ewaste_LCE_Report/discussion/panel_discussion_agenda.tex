@@ -1,0 +1,168 @@
+% ============================================================================
+% Group 27 — Recorded Panel Discussion Cue Sheet (3 Topics, 1 Speaker Each)
+% Plain-language, color-coded by speaker, zero interruptions between speakers.
+% ============================================================================
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext, newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper, top=0.58in, bottom=0.62in, left=0.60in, right=0.60in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% Speaker & UI Colors
+\definecolor{GauravCol}{HTML}{1E3A8A}   % Deep Blue
+\definecolor{GauravBg}{HTML}{EFF6FF}
+\definecolor{TejasCol}{HTML}{0F766E}    % Deep Teal
+\definecolor{TejasBg}{HTML}{F0FDFA}
+\definecolor{ChinmayCol}{HTML}{B45309}  % Warm Amber/Rust
+\definecolor{ChinmayBg}{HTML}{FFFBEB}
+\definecolor{HeaderBg}{HTML}{1E293B}    % Slate Dark
+\definecolor{LightGray}{HTML}{F1F5F9}
+\definecolor{MutedText}{HTML}{475569}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{nosep, leftmargin=1.4em, topsep=2pt, itemsep=2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{MutedText}CSL510ISE / CSP510 W26 --- Practical 3 Presentation Cue Sheet}
+\fancyhead[R]{\scriptsize\color{MutedText}Group 27: Nagpur E-Waste Management System}
+\fancyfoot[C]{\scriptsize\color{MutedText}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Speaker Badge Macros
+\newcommand{\badge}[2]{%
+    \tcbox[on line, arc=2pt, boxsep=1.5pt, left=4pt, right=4pt, top=1pt, bottom=1pt,
+           colback=#1, colframe=#1, boxrule=0pt]{\textbf{\scriptsize\color{white}#2}}%
+}
+\newcommand{\gaurav}{\badge{GauravCol}{GAURAV}}
+\newcommand{\tejas}{\badge{TejasCol}{TEJAS}}
+\newcommand{\chinmay}{\badge{ChinmayCol}{CHINMAY}}
+
+% Single-Speaker Topic Box
+\newtcolorbox{topicbox}[4]{
+    colback=#4Bg!45,
+    colframe=#4Col,
+    colbacktitle=#4Col,
+    coltitle=white,
+    fonttitle=\small\bfseries,
+    title={#1 \hfill \normalfont\footnotesize #2},
+    boxrule=0.8pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=8pt, after skip=6pt,
+    after title={\par\vspace{2pt}\footnotesize\color{white!90}\textit{Topic focus: #3}}
+}
+
+\begin{document}
+
+% --- Top Banner & Who-is-Who Legend ---
+\begin{tcolorbox}[colback=HeaderBg, colframe=HeaderBg, arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt, before skip=0pt, after skip=6pt]
+    \centering
+    {\large\bfseries\color{white}Group 27 --- Presentation Cue Sheet (3 Speakers, 3 Topics | Target: 7:30)}\\[3pt]
+    {\footnotesize\color{LightGray}Topic: Electronic-Waste-Management System (10 Tonnes/Day Nagpur Recycling Facility)}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=LightGray, colframe=HeaderBg!40, arc=2pt, boxrule=0.5pt, left=8pt, right=8pt, top=5pt, bottom=5pt, before skip=2pt, after skip=6pt]
+    \footnotesize
+    \textbf{Who Is Who (1 Topic Per Person --- No Interruptions):}\\[3pt]
+    \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+        \gaurav & \textbf{Gaurav Acharya} (\texttt{MT26MCS024}) & \textbf{0:00 -- 2:30} & Topic 1: Intro, System Boundary \& 4 Parallel Life Cycles \\
+        \tejas  & \textbf{Tejas Gampawar} (\texttt{MT26MCS033}) & \textbf{2:30 -- 5:00} & Topic 2: Controls vs.\ Outside Factors, Key Targets \& Choosing Option 2 \\
+        \chinmay & \textbf{Chinmay Kakde} (\texttt{MT26MCS034}) & \textbf{5:00 -- 7:30} & Topic 3: Maintenance, Year-6 Shock Scenario, Switching \& Final Verdict \\
+    \end{tabularx}
+    \vspace{3pt}\\
+    \textit{\textbf{Format:} Each member speaks continuously for ~2.5 minutes on their assigned topic without anyone talking in between.}
+\end{tcolorbox}
+
+% --- Topic 1: Gaurav Only ---
+\begin{topicbox}{0:00 -- 2:30 \quad Topic 1: System Scope \& Four Parallel Life Cycles}{Speaker: GAURAV ACHARYA}{Intro, 10 t/day Nagpur plant boundary, and why all 4 life cycles run in parallel}{Gaurav}
+    \textbf{\footnotesize\color{GauravCol}1. Quick Intro}
+    \begin{itemize}
+        \item Introduce Group 27 (Gaurav, Tejas, Chinmay) and our system: \textbf{Electronic-Waste-Management System}.
+        \item Our focus: a \textbf{10 tonnes/day} formal e-waste recycling plant serving \textbf{Nagpur city}.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{GauravCol}2. System Boundary (What's Inside vs.\ Outside)}
+    \begin{itemize}
+        \item \textbf{Inside our system:} 12 city drop-off kiosks, 4 pickup vans, digital intake tracking, safe hand-removal of batteries and mercury, sorting machines, air/dust filters, closed-loop water cleaning, and safe packing of toxic waste.
+        \item \textbf{Outside our system:} How companies design phones, heavy gold/copper metal refineries (only viable at huge national scale), final toxic-waste landfills, and street scrap dealers (pulled in via a \textbf{buy-back counter at our gate}).
+        \item Keeping air filters and water cleaning inside is mandatory for pollution-board approval.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{GauravCol}3. Four Parallel Life Cycles}
+    \begin{itemize}
+        \item We cannot build the plant first and worry about repairs or cleanup 15 years later---all four tracks must be planned together early:
+        \item \textbf{1. The Plant itself} (10 t/day recycling) $\bullet$ \textbf{2. Building it} (sealed epoxy floors \& bolted machines) $\bullet$ \textbf{3. Support} (spare parts \& worker training) $\bullet$ \textbf{4. Closure} (soil testing \& Year-15 cleanup fund).
+        \item Saving \textbf{55 lakh rupees} upfront on plain concrete instead of sealed epoxy floors can cause toxic soil seepage and cost \textbf{over 2.2 crore rupees} to clean up at Year 15.
+    \end{itemize}
+    \vspace{2pt}
+    \textit{\footnotesize\color{GauravCol}Handover: ``Now Tejas will cover what factors we control, our key targets, and why we chose Option 2.''}
+\end{topicbox}
+
+% --- Topic 2: Tejas Only ---
+\begin{topicbox}{2:30 -- 5:00 \quad Topic 2: Design Factors, Key Targets \& Choosing Option 2}{Speaker: TEJAS GAMPAWAR}{Internal controls vs.\ outside factors, key performance targets, and the 3-option comparison}{Tejas}
+    \textbf{\footnotesize\color{TejasCol}1. Things We Control (DDPs) vs.\ Outside Factors (DIPs)}
+    \begin{itemize}
+        \item \textbf{Things we control (DDPs):} Modular machine layout, safe battery removal, quick-swap blades, dust/water filters, digital tracking, energy-saving motors, and sealed bolted floors.
+        \item \textbf{Outside factors (DIPs):} Government rules, incoming e-waste mix, metal prices, electricity bills, and disposal fees/wages.
+        \item \textbf{Hardest to classify --- Incoming E-Waste Volume \& Mix:} Our kiosks and buy-back rates encourage more drop-offs, but we only control \textit{collection ease}---not citizen discard habits or how companies glue batteries inside phones---so it stays an outside factor.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{TejasCol}2. Key Performance Measures (TPMs)}
+    \begin{itemize}
+        \item We track 6 targets: \textbf{Material Recovery \%}, \textbf{Plant Uptime \%}, \textbf{Daily Tonnes}, \textbf{Air Dust \& Water Safety}, \textbf{Power per Tonne}, and \textbf{15-Year Cost per Tonne}.
+        \item \textbf{Air Dust \& Water Safety} is the strict deal-breaker gate set by government law, while \textbf{Material Recovery ($\ge 82\%$)} is our main goal set by national recycling rules.
+        \item \textbf{Plant Uptime ($\ge 88\%$)} is also vital because rules cap e-waste storage at 180 days---breakdowns cause illegal pile-ups.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{TejasCol}3. Choosing Between the 3 Plant Options}
+    \begin{itemize}
+        \item \textbf{Option 1 (Mostly Manual):} Cheapest upfront (3.2 Cr), too slow (6.5 t/day), dusty, high wages (fails 4 of 6 targets).
+        \item \textbf{Option 2 (Hybrid: Safe Hand-Removal + Modular Machines --- PICKED):} Medium cost (7.8 Cr), \textbf{passes all 6 targets} (86\% recovery, 90\% uptime, 11 t/day, lowest 15-year cost at 16,200 Rs/t).
+        \item \textbf{Option 3 (Automated Shred-First):} Costliest (13.5 Cr) and fastest raw speed (15 t/day), but shredding unremoved batteries causes fires, ruins metal purity, and uses huge power (fails 4 of 6 targets).
+        \item \textbf{Downside accepted with Option 2:} Costs 4.6 Cr more upfront than Option 1, slower peak speed than Option 3, and needs trained staff to calibrate sensors.
+    \end{itemize}
+    \vspace{2pt}
+    \textit{\footnotesize\color{TejasCol}Handover: ``Next, Chinmay will cover maintenance, how our plant handles a Year-6 shock, and our final verdict.''}
+\end{topicbox}
+
+% --- Topic 3: Chinmay Only ---
+\begin{topicbox}{5:00 -- 7:30 \quad Topic 3: Support, Year-6 Shock Scenario \& Final Verdict}{Speaker: CHINMAY KAKDE}{Maintenance readiness, handling future changes, when we'd switch options, and closing}{Chinmay}
+    \textbf{\footnotesize\color{ChinmayCol}1. Maintenance \& Supporting Choices}
+    \begin{itemize}
+        \item Planning spare parts and training early prevents 6--10 week delays on imported blades/sensors (which would cut uptime below 75\%) and prevents battery fires from untrained handling.
+        \item We also chose \textbf{off-site gold refining} (no risky acid tanks on site) and \textbf{bolted machines on sealed epoxy floors} (easy upgrades and clean Year-15 resale).
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{ChinmayCol}2. Year-6 Shock Scenario \& Modular Adaptation}
+    \begin{itemize}
+        \item \textbf{The Shock:} In Year 6, rules force separation of \textbf{glued phone batteries} (now 28\% of waste) and \textbf{toxic-treated plastics} before shredding, while \textbf{electricity jumps 30\%} and \textbf{dumping fees jump 35\%}.
+        \item \textbf{Without changes,} Option 2 slows down (8.4 t/day), recovery drops to 77\%, and costs spike. (Option 3 would face severe fire-shutdown risk.)
+        \item \textbf{Why Option 2 survives:} Because we left an empty modular bay and bolted floors, we can plug in a \textbf{heated ungluing station, a plastic-sorting sensor, and rooftop solar} in just \textbf{2 weeks}---bringing all targets back to passing.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{ChinmayCol}3. When Would We Pick Option 3 or Option 1 Instead?}
+    \begin{itemize}
+        \item \textbf{Option 3} (with automated X-ray battery removal) wins only in a mega-city handling \textbf{25--30+ tonnes/day} of uniform appliances with severe worker shortages.
+        \item \textbf{Option 1} (with local dust hoods) fits only a small \textbf{$<$4 tonnes/day} town collection center under tight budget limits.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{\footnotesize\color{ChinmayCol}4. Final Verdict \& Closing}
+    \begin{itemize}
+        \item Option 2 delivers genuine 15-year value instead of pushing fire risks onto workers or toxic cleanup bills onto future generations.
+        \item Final recommendation: hold machine builders to \textbf{3-year uptime guarantees} and put \textbf{3\% of yearly revenue into a Day-1 cleanup fund} so the site stays protected.
+    \end{itemize}
+\end{topicbox}
+
+\end{document}
